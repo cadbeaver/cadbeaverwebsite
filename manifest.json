@@ -1,0 +1,24 @@
+{
+  "name": "Cadbeaver — Mechanical Design & Engineering Software",
+  "short_name": "Cadbeaver",
+  "description": "Precision mechanical design, 3D CAD modeling, SPM custom machinery, industrial software, and AI automation in Pune, India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/site-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}

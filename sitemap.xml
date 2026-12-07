@@ -1,9 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cadbeaver.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://cadbeaver.com/preview-banner.png</image:loc>
+      <image:title>Cadbeaver — Mechanical Design &amp; Engineering Solutions</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/site-icon.png</image:loc>
+      <image:title>Cadbeaver Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_mech.webp</image:loc>
+      <image:title>FEA and CFD Mechanical Engineering Simulation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_software.webp</image:loc>
+      <image:title>Industrial Conveyor Systems and SPM Engineering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_laser.webp</image:loc>
+      <image:title>Laser Cutting and 1:1 DXF Sheet Metal Patterns</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_ai.webp</image:loc>
+      <image:title>Industrial AI Automation and Neural Vision Inspection</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_conveyor.webp</image:loc>
+      <image:title>Custom Engineering Software and AutoDraw Tools</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_sim.webp</image:loc>
+      <image:title>Mechanical Machine Design, 3D CAD Modeling and GD&amp;T</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cadbeaver.com/cards/card_cnc.webp</image:loc>
+      <image:title>5-Axis CNC and VMC Machining Programming</image:title>
+    </image:image>
   </url>
 </urlset>

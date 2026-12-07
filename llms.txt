@@ -51,10 +51,13 @@ Cadbeaver (https://cadbeaver.com) is an engineering consultancy that bridges dig
 - **Precision Automated SPM Workstation**: 1,200 parts/hr multi-axis synchronized assembly workstation with sub-second parts transfer.
 - **Heavy Industrial Turbine Drive Shaft**: 3,600 RPM rated, non-linear torsional stress redistribution.
 
+## Additional Dossier & Technical Specs
+- **Full Technical Specification & Case Studies**: https://cadbeaver.com/llms-full.txt
+
 ## Contact & Consultation
 - **Website**: https://cadbeaver.com
 - **Direct Phone / WhatsApp**: +91 9172411202
 - **Direct WhatsApp Link**: https://wa.me/919172411202
 - **Email**: hello@cadbeaver.com
 - **LinkedIn**: https://www.linkedin.com/company/cadbeaver
-- **Location**: India (Serving engineering clients globally)
+- **Location**: Pune, Maharashtra, India (Serving engineering clients across India & globally)
