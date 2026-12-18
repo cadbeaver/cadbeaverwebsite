@@ -3,10 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=768, user-scalable=yes">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
     <script>
         (function () {
-            function syncViewport() {
+            var lastMode = '';
+            function syncViewport(force) {
                 var meta = document.querySelector('meta[name="viewport"]');
                 if (!meta) {
                     meta = document.createElement('meta');
@@ -15,17 +16,23 @@
                 }
                 var screenW = window.screen.width;
                 var innerW = window.innerWidth;
-                var effectiveW = (screenW > 0 && screenW < 768) ? screenW : (innerW > 0 && innerW < 768 ? innerW : 0);
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
                 if (effectiveW > 0) {
                     var scale = Number((effectiveW / 768).toFixed(4));
-                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=3.0, user-scalable=yes');
-                } else if (screenW >= 768 || innerW >= 768) {
-                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0');
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
                 }
             }
-            syncViewport();
-            window.addEventListener('resize', syncViewport);
-            window.addEventListener('orientationchange', syncViewport);
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
         })();
     </script>
     <title>Cadbeaver — Mechanical Design, CAD &amp; Engineering Software | Pune, India</title>

@@ -38,7 +38,7 @@
         }
 
         body {
-            touch-action: pan-y;
+            touch-action: auto;
         }
 
         main {
@@ -2014,6 +2014,36 @@
 
             .card-metric-badge {
                 display: none;
+            }
+        }
+
+        /* Desktop-Site Mode on Portrait Mobile / Portrait Tablets (Centers hero cards & trims excess vertical height) */
+        @media (min-width: 969px) and (orientation: portrait) {
+            .hero-container {
+                min-height: auto;
+                padding: 126px 40px 24px;
+                justify-content: flex-start;
+                gap: 16px;
+            }
+
+            .hero-canvas-wrap {
+                position: relative;
+                top: auto;
+                right: auto;
+                transform: none;
+                width: 100%;
+                max-width: 720px;
+                height: 590px;
+                margin: 12px auto 0;
+                overflow: visible;
+            }
+
+            .hero-stats-bar {
+                display: none;
+            }
+
+            #services.section-wrap {
+                padding-top: 56px;
             }
         }
 

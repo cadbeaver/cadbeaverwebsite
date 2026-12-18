@@ -186,7 +186,7 @@
                 mouseY = 0;
                 return;
             }
-            if (e.touches && e.touches[0]) {
+            if (e.touches && e.touches.length === 1) {
                 const rawX = (e.touches[0].clientX / window.innerWidth) - 0.5;
                 const rawY = (e.touches[0].clientY / window.innerHeight) - 0.5;
                 mouseX = Math.max(-0.25, Math.min(0.25, rawX));
