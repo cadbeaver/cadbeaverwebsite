@@ -298,7 +298,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
 
-        <link rel="stylesheet" href="style.css?v=3.2">
+        <link rel="stylesheet" href="style.css?v=3.3">
 
 </head>
 
@@ -407,7 +407,7 @@
             <canvas id="three-canvas"></canvas>
             <div class="hero-cards-stage" id="hero-cards-stage">
                 <!-- 1. FEA / CFD SIMULATION (Aurora Frosted Glass + Squircle Button) -->
-                <div class="hero-orbit-card card-mech">
+                <div class="hero-orbit-card card-mech" onclick="openServiceDetail('fea-sim')">
                     <div class="card-img-wrap">
                         <img src="cards/card_mech.webp" alt="FEA / CFD Simulation" class="card-png-img" decoding="async" fetchpriority="high" />
                         <div class="card-overlay-info overlay-style-aurora">
@@ -418,7 +418,7 @@
                 </div>
 
                 <!-- 2. CONVEYOR SYSTEMS (Light Archives + Inner Document Sheet + 000 Badge) -->
-                <div class="hero-orbit-card card-software">
+                <div class="hero-orbit-card card-software" onclick="openServiceDetail('material-handling')">
                     <div class="card-img-wrap">
                         <img src="cards/card_software.webp" alt="Conveyor Systems" class="card-png-img" decoding="async" fetchpriority="high" />
                         <ul class="card-sheet-bullets">
@@ -436,7 +436,7 @@
                 </div>
 
                 <!-- 3. LASER CUT & DXF (Scarlet Magma + Smoked Dark Glass) -->
-                <div class="hero-orbit-card card-laser">
+                <div class="hero-orbit-card card-laser" onclick="openServiceDetail('laser-dxf')">
                     <div class="card-img-wrap">
                         <img src="cards/card_laser.webp" alt="Laser Cut & DXF" class="card-png-img" decoding="async" />
                         <div class="card-overlay-info overlay-style-dark">
@@ -447,7 +447,7 @@
                 </div>
 
                 <!-- 4. AI AUTOMATION (Cosmic Royal Blue / Purple Magma) -->
-                <div class="hero-orbit-card card-ai">
+                <div class="hero-orbit-card card-ai" onclick="openServiceDetail('ai-automation')">
                     <div class="card-img-wrap">
                         <img src="cards/card_ai.webp" alt="AI Automation" class="card-png-img" decoding="async" />
                         <div class="card-overlay-info overlay-style-dark">
@@ -458,7 +458,7 @@
                 </div>
 
                 <!-- 5. CUSTOM SOFTWARE (Golden Bronze Magma) -->
-                <div class="hero-orbit-card card-conveyor">
+                <div class="hero-orbit-card card-conveyor" onclick="openServiceDetail('custom-software')">
                     <div class="card-img-wrap">
                         <img src="cards/card_conveyor.webp" alt="Custom Software" class="card-png-img" decoding="async" />
                         <div class="card-overlay-info overlay-style-dark">
@@ -469,7 +469,7 @@
                 </div>
 
                 <!-- 6. MECHANICAL DESIGN (Dark Archives + Inner Sheet + 000 Badge) -->
-                <div class="hero-orbit-card card-sim">
+                <div class="hero-orbit-card card-sim" onclick="openServiceDetail('eng-design')">
                     <div class="card-img-wrap">
                         <img src="cards/card_sim.webp" alt="Mechanical Design" class="card-png-img" decoding="async" />
                         <ul class="card-sheet-bullets card-sheet-bullets-grey">
@@ -486,7 +486,7 @@
                 </div>
 
                 <!-- 7. CNC / VMC PROGRAMMING (Emerald Mint Magma) -->
-                <div class="hero-orbit-card card-cnc">
+                <div class="hero-orbit-card card-cnc" onclick="openServiceDetail('cnc-vmc')">
                     <div class="card-img-wrap">
                         <img src="cards/card_cnc.webp" alt="CNC / VMC Programming" class="card-png-img" decoding="async" />
                         <div class="card-overlay-info overlay-style-dark">
@@ -526,7 +526,7 @@
 
         <div class="services-grid">
 
-            <div class="service-card card-col-8 card-dark" id="service-card-01">
+            <div class="service-card card-col-8 card-dark" id="service-card-01" onclick="openServiceDetail('eng-design')">
                 <canvas class="antigravity-jelly-canvas" id="jelly-canvas-01"></canvas>
                 <div class="card-content-wrap">
                     <div class="service-number">01 / DESIGN & DEVELOPMENT</div>
@@ -543,7 +543,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-4">
+            <div class="service-card card-col-4" onclick="openServiceDetail('digital-modeling')">
                 <div>
                     <div class="service-number">02 / MODELING & DETAILING</div>
                     <h3 class="service-name">Digital Modeling & Technical Drafting</h3>
@@ -560,7 +560,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-4">
+            <div class="service-card card-col-4" onclick="openServiceDetail('tech-calc')">
                 <div>
                     <div class="service-number">03 / TECHNICAL CALCULATIONS</div>
                     <h3 class="service-name">Engineering & Technical Services</h3>
@@ -576,7 +576,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-8" id="service-04">
+            <div class="service-card card-col-8" id="service-04" onclick="openServiceDetail('dfm-support')">
                 <div class="revenue-card-float card-stat-corner">
                     <div class="label" id="dynamic-stat-label">MANUFACTURING EFFICIENCY</div>
                     <div class="value" id="dynamic-stat">98.4% <svg width="14" height="14" viewBox="0 0 24 24"
@@ -602,7 +602,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-6">
+            <div class="service-card card-col-6" onclick="openServiceDetail('material-handling')">
                 <div>
                     <div class="service-number">05 / BULK HANDLING</div>
                     <h3 class="service-name">Material Handling & Industrial Equipment</h3>
@@ -617,7 +617,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-6 card-dark">
+            <div class="service-card card-col-6 card-dark" onclick="openServiceDetail('custom-spm')">
                 <div>
                     <div class="service-number">06 / SPECIAL PURPOSE</div>
                     <h3 class="service-name">Custom Engineering Solutions</h3>
@@ -633,7 +633,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-6">
+            <div class="service-card card-col-6" onclick="openServiceDetail('custom-software')">
                 <div>
                     <div class="service-number">07 / CUSTOM SOFTWARE</div>
                     <h3 class="service-name">Industrial Software & Process Dashboards</h3>
@@ -649,7 +649,7 @@
                 </div>
             </div>
 
-            <div class="service-card card-col-6 card-dark">
+            <div class="service-card card-col-6 card-dark" onclick="openServiceDetail('ai-automation')">
                 <div>
                     <div class="service-number">08 / AI AUTOMATION</div>
                     <h3 class="service-name">Intelligent Systems & Autonomous Logic</h3>
@@ -1247,7 +1247,159 @@
         </div>
     </div>
 
-        <script src="script.js?v=3.3"></script>
+    <!-- ==================== EDITORIAL SERVICE DETAIL SHOWCASE MODAL ==================== -->
+    <div class="svc-modal-overlay" id="serviceDetailModal" aria-hidden="true">
+        <div class="svc-modal-container">
+            <div class="svc-header-bar">
+                <div class="svc-header-left">
+                    <span class="svc-eyebrow-pill" id="svc-eyebrow">01 / DESIGN &amp; DEVELOPMENT</span>
+                    <span class="svc-header-tag" id="svc-header-tag">Production-Ready Engineering</span>
+                </div>
+                <button class="pm-close-btn" onclick="closeServiceModal()" aria-label="Close Service Showcase">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="svc-scroll-body" id="svc-scroll-body">
+                <!-- 1. Editorial Dark Hero Banner -->
+                <div class="svc-hero-banner">
+                    <img id="svc-hero-img" src="showcase/mech-design.jpg" alt="Service Showcase" class="svc-hero-bg-img" />
+                    <div class="svc-hero-scrim"></div>
+                    <div class="svc-hero-content">
+                        <h2 class="svc-hero-hook" id="svc-hero-hook">Concept to Shop-Floor Machinery With Zero Fabrication Rework</h2>
+                        <p class="svc-hero-pitch" id="svc-hero-pitch">Complete mechanical assemblies engineered around repeatable manufacturability, rigorous clearances, and immediate factory readiness.</p>
+                    </div>
+                    <div class="svc-hero-bottom">
+                        <div class="svc-hero-trust-row" id="svc-hero-chips">
+                            <span class="svc-hero-chip">ISO 2768-m Standard</span>
+                            <span class="svc-hero-chip">Mutual NDA</span>
+                        </div>
+                        <div class="svc-hero-glass-badge">
+                            <img id="svc-glass-thumb" src="showcase/modeling-gdt.jpg" alt="" class="svc-glass-thumb" />
+                            <div class="svc-glass-text">
+                                <small id="svc-glass-label">VERIFIED OUTPUT</small>
+                                <strong id="svc-glass-value">Zero Shop-Floor Rework</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Editorial Split + Dual Visual Feature Cards -->
+                <div class="svc-split-grid">
+                    <div class="svc-intro-card">
+                        <div>
+                            <div class="svc-intro-eyebrow" id="svc-split-eyebrow">WHY CADBEAVER</div>
+                            <h3 class="svc-intro-title" id="svc-split-title">Built for Real Factory Constraints <span class="muted-span">Not Just Screen Renders</span></h3>
+                            <p class="svc-intro-desc" id="svc-split-desc">Every part geometry and assembly sequence is verified for standard raw-stock availability, assembly wrench access, and shop-floor fabrication economy.</p>
+                        </div>
+                        <div>
+                            <button class="btn-pill btn-primary" style="height:42px; padding:0 20px; font-size:13px;" onclick="inquireFromService()">
+                                <span>Start This Project</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="svc-photo-card">
+                        <img id="svc-card1-img" src="showcase/modeling-gdt.jpg" alt="" />
+                        <div class="svc-photo-top"><span class="svc-photo-pill" id="svc-card1-pill">Architecture</span></div>
+                        <div class="svc-photo-bottom">
+                            <div>
+                                <div class="svc-photo-title" id="svc-card1-title">Parametric Precision</div>
+                                <div class="svc-photo-sub" id="svc-card1-sub">Modular multi-part assemblies engineered for rapid maintenance</div>
+                            </div>
+                            <div class="svc-photo-num">01</div>
+                        </div>
+                    </div>
+
+                    <div class="svc-photo-card">
+                        <img id="svc-card2-img" src="showcase/fea-calc.jpg" alt="" />
+                        <div class="svc-photo-top"><span class="svc-photo-pill" id="svc-card2-pill">Validation</span></div>
+                        <div class="svc-photo-bottom">
+                            <div>
+                                <div class="svc-photo-title" id="svc-card2-title">Production Checked</div>
+                                <div class="svc-photo-sub" id="svc-card2-sub">Verified load margins &amp; tolerance stacks prior to cutting</div>
+                            </div>
+                            <div class="svc-photo-num">02</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Interactive Scope Selector Strip (Reference #2 Style) -->
+                <div class="svc-scope-section">
+                    <div class="svc-scope-header">
+                        <div class="svc-intro-eyebrow">WHAT WE DELIVER IN THIS DOMAIN</div>
+                        <h3 class="svc-scope-headline" id="svc-scope-headline">Practical Solutions <span>Engineered to Perform</span></h3>
+                    </div>
+                    <div class="svc-scope-strip" id="svc-scope-strip">
+                        <!-- Dynamically populated 4 interactive scope cards -->
+                    </div>
+                </div>
+
+                <!-- 4. Stacked Metric Bars (Reference #1 Metrics Style) -->
+                <div class="svc-metrics-stack" id="svc-metrics-stack">
+                    <!-- Dynamically populated 3 crisp horizontal stat rows -->
+                </div>
+
+                <!-- 5. Deliverables & Visual Split Showcase -->
+                <div class="svc-deliverables-split">
+                    <div class="svc-deliv-card">
+                        <div>
+                            <div class="svc-intro-eyebrow">CLIENT HANDOFF PACKAGE</div>
+                            <h3 class="svc-intro-title" id="svc-deliv-title">What You Actually Receive</h3>
+                        </div>
+                        <ul class="svc-deliv-list" id="svc-deliv-list">
+                            <!-- Dynamically populated deliverable checklist -->
+                        </ul>
+                        <div class="service-tags" id="svc-deliv-tags">
+                            <!-- Dynamically populated standard format tags -->
+                        </div>
+                    </div>
+
+                    <div class="svc-deliv-visual">
+                        <img id="svc-deliv-img" src="showcase/cnc-machining.jpg" alt="Engineering Deliverable Preview" />
+                        <div class="svc-deliv-caption">
+                            <span class="svc-hero-chip" id="svc-deliv-badge" style="margin-bottom:8px; display:inline-block;">PUNE HQ &middot; GLOBAL DELIVERY</span>
+                            <h4 style="font-size:18px; font-weight:700; color:#FFFFFF;" id="svc-deliv-visual-title">Direct Workshop Readiness</h4>
+                            <p style="font-size:12.5px; color:rgba(255,255,255,0.75); margin-top:4px;" id="svc-deliv-visual-sub">Complete fabrication prints, clean tolerances, and clear assembly sequencing under 100% client IP ownership.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Bottom Dark Sculpted CTA Banner -->
+                <div class="svc-cta-banner">
+                    <img id="svc-cta-img" src="showcase/mech-design.jpg" alt="" />
+                    <div class="svc-cta-text">
+                        <h4 id="svc-cta-title">Ready to kick off this scope for your facility?</h4>
+                        <p id="svc-cta-sub">Share your requirements under mutual NDA and get a structured timeline and quote from Cadbeaver.</p>
+                    </div>
+                    <div class="svc-cta-actions">
+                        <button class="pm-btn-primary" onclick="inquireFromService()">
+                            <span>Inquire for This Service</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </button>
+                        <a id="svc-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="pm-btn-whatsapp">
+                            <svg width="16" height="16" fill="#25D366" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                            </svg>
+                            <span>WhatsApp Us</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <script src="script.js?v=3.4"></script>
 
 </body>
 

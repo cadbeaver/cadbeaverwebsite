@@ -2897,3 +2897,764 @@
                 justify-content: center;
             }
         }
+
+        /* ==================== EDITORIAL SERVICE SHOWCASE MODAL ==================== */
+        .svc-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 11200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .svc-modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .svc-modal-container {
+            background: #F4F5F7;
+            border-radius: 30px;
+            max-width: 1040px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 40px 90px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25);
+            transform: translateY(24px) scale(0.98);
+            transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .svc-modal-overlay.active .svc-modal-container {
+            transform: translateY(0) scale(1);
+        }
+
+        .svc-header-bar {
+            padding: 16px 26px;
+            background: rgba(244, 245, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .svc-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .svc-eyebrow-pill {
+            background: #000000;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+
+        .svc-header-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748B;
+        }
+
+        .svc-scroll-body {
+            padding: 24px 28px 34px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 1. Editorial Dark Hero Card */
+        .svc-hero-banner {
+            position: relative;
+            border-radius: 26px;
+            min-height: 320px;
+            background: #0B0E14;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 34px 36px;
+            color: #FFFFFF;
+            box-shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.35);
+        }
+
+        .svc-hero-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .svc-hero-banner:hover .svc-hero-bg-img {
+            transform: scale(1.03);
+        }
+
+        .svc-hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(9, 11, 16, 0.94) 0%, rgba(9, 11, 16, 0.72) 48%, rgba(9, 11, 16, 0.22) 100%);
+            z-index: 1;
+        }
+
+        .svc-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+        }
+
+        .svc-hero-hook {
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.9px;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .svc-hero-pitch {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 490px;
+        }
+
+        .svc-hero-bottom {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        .svc-hero-trust-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .svc-hero-chip {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            color: #F8FAFC;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 100px;
+        }
+
+        .svc-hero-glass-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 10px 14px;
+            border-radius: 16px;
+            max-width: 260px;
+        }
+
+        .svc-glass-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .svc-glass-text small {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .svc-glass-text strong {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            display: block;
+            line-height: 1.25;
+        }
+
+        /* 2. Editorial Split + Dual Visual Highlight Cards */
+        .svc-split-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr;
+            gap: 18px;
+        }
+
+        .svc-intro-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 24px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .svc-intro-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .svc-intro-title {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.22;
+            letter-spacing: -0.5px;
+            color: #0F1318;
+        }
+
+        .svc-intro-title .muted-span {
+            color: #94A3B8;
+        }
+
+        .svc-intro-desc {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #64748B;
+            margin-top: 8px;
+        }
+
+        .svc-photo-card {
+            position: relative;
+            border-radius: 24px;
+            min-height: 235px;
+            background: #0F1318;
+            overflow: hidden;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .svc-photo-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.72;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+        }
+
+        .svc-photo-card:hover img {
+            transform: scale(1.04);
+            opacity: 0.85;
+        }
+
+        .svc-photo-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 14, 20, 0.35) 0%, rgba(11, 14, 20, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .svc-photo-top,
+        .svc-photo-bottom {
+            position: relative;
+            z-index: 2;
+        }
+
+        .svc-photo-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 100px;
+        }
+
+        .svc-photo-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .svc-photo-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+
+        .svc-photo-sub {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.72);
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .svc-photo-num {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 0.85;
+            letter-spacing: -1.5px;
+            color: rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
+        }
+
+        /* 3. Interactive Scope Selector Strip (Inspired by Reference #2) */
+        .svc-scope-section {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 26px;
+            padding: 28px;
+        }
+
+        .svc-scope-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 22px;
+        }
+
+        .svc-scope-headline {
+            font-size: clamp(22px, 2.5vw, 30px);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.8px;
+            color: #0F1318;
+        }
+
+        .svc-scope-headline span {
+            color: #9CA3AF;
+        }
+
+        .svc-scope-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .svc-scope-card {
+            position: relative;
+            background: #ECEEF2;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 18px 16px;
+            min-height: 162px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .svc-scope-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 0, 0, 0.14);
+        }
+
+        .svc-scope-card.is-active {
+            background: #0B0E14;
+            color: #FFFFFF;
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .svc-scope-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+
+        .svc-scope-card.is-active .svc-scope-bg {
+            opacity: 0.45;
+        }
+
+        .svc-scope-card.is-active::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 14, 20, 0.25) 0%, rgba(11, 14, 20, 0.92) 100%);
+            z-index: 1;
+        }
+
+        .svc-scope-tag,
+        .svc-scope-body {
+            position: relative;
+            z-index: 2;
+        }
+
+        .svc-scope-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.72);
+            color: #475569;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .svc-scope-card.is-active .svc-scope-tag {
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .svc-scope-title {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #0F1318;
+            letter-spacing: -0.2px;
+        }
+
+        .svc-scope-card.is-active .svc-scope-title {
+            color: #FFFFFF;
+        }
+
+        .svc-scope-mini-desc {
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: #64748B;
+            margin-top: 6px;
+        }
+
+        .svc-scope-card.is-active .svc-scope-mini-desc {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .svc-scope-cta-pill {
+            display: none;
+            margin-top: 10px;
+            background: #FFFFFF;
+            color: #000000;
+            border: none;
+            border-radius: 100px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .svc-scope-card.is-active .svc-scope-cta-pill {
+            display: inline-block;
+        }
+
+        /* 4. Stacked Metric Bars (Matching Reference #1 Metrics Rows) */
+        .svc-metrics-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .svc-metric-row {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .svc-metric-copy {
+            font-size: 14px;
+            color: #64748B;
+            font-weight: 500;
+            max-width: 540px;
+            line-height: 1.45;
+        }
+
+        .svc-metric-num-wrap {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .svc-metric-num {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #0F1318;
+            line-height: 1.05;
+        }
+
+        .svc-metric-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        /* 5. Deliverables & Visual Split Showcase */
+        .svc-deliverables-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .svc-deliv-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .svc-deliv-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .svc-deliv-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #1E293B;
+            font-weight: 550;
+        }
+
+        .svc-deliv-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #000000;
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        .svc-deliv-visual {
+            position: relative;
+            border-radius: 24px;
+            min-height: 260px;
+            background: #0B0E14;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            color: #FFFFFF;
+        }
+
+        .svc-deliv-visual img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .svc-deliv-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 14, 20, 0.1) 0%, rgba(11, 14, 20, 0.88) 100%);
+            z-index: 1;
+        }
+
+        .svc-deliv-caption {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 6. Bottom Dark Sculpted CTA Banner */
+        .svc-cta-banner {
+            position: relative;
+            border-radius: 26px;
+            min-height: 188px;
+            background: #000000;
+            overflow: hidden;
+            padding: 30px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            color: #FFFFFF;
+        }
+
+        .svc-cta-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.34;
+            z-index: 0;
+        }
+
+        .svc-cta-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 100%);
+            z-index: 1;
+        }
+
+        .svc-cta-text,
+        .svc-cta-actions {
+            position: relative;
+            z-index: 2;
+        }
+
+        .svc-cta-text h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+
+        .svc-cta-text p {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 470px;
+            line-height: 1.5;
+        }
+
+        .svc-cta-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .svc-split-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .svc-intro-card {
+                grid-column: span 2;
+            }
+
+            .svc-scope-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .svc-deliverables-split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .svc-modal-overlay {
+                padding: 10px;
+            }
+
+            .svc-modal-container {
+                max-height: 96vh;
+                border-radius: 22px;
+            }
+
+            .svc-header-bar {
+                padding: 14px 18px;
+            }
+
+            .svc-scroll-body {
+                padding: 16px 16px 26px;
+                gap: 16px;
+            }
+
+            .svc-hero-banner {
+                padding: 24px 20px;
+                min-height: 270px;
+                border-radius: 20px;
+            }
+
+            .svc-split-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .svc-intro-card {
+                grid-column: span 1;
+                padding: 22px;
+            }
+
+            .svc-scope-section {
+                padding: 20px 16px;
+            }
+
+            .svc-scope-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .svc-metric-row {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 20px;
+                gap: 8px;
+            }
+
+            .svc-metric-num-wrap {
+                text-align: left;
+            }
+
+            .svc-cta-banner {
+                padding: 24px 20px;
+            }
+
+            .svc-cta-actions,
+            .svc-cta-actions .pm-btn-primary,
+            .svc-cta-actions .pm-btn-whatsapp {
+                width: 100%;
+                justify-content: center;
+            }
+        }
