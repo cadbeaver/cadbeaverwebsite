@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function () {
+            var lastMode = '';
+            function syncViewport(force) {
+                var meta = document.querySelector('meta[name="viewport"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'viewport';
+                    document.head.appendChild(meta);
+                }
+                var screenW = window.screen.width;
+                var innerW = window.innerWidth;
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
+                if (effectiveW > 0) {
+                    var scale = Number((effectiveW / 768).toFixed(4));
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                }
+            }
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
+        })();
+    </script>
+    <title>About Cadbeaver — Engineering Leadership &amp; Delivery Standards | Pune, India</title>
+    <meta name="description" content="Founded by Piyush Jitendra Dabhade in Pune, Maharashtra, Cadbeaver delivers precision mechanical design, Special Purpose Machines, custom industrial software, and AI automation globally.">
+    <meta name="author" content="Cadbeaver Engineering">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN-MH">
+    <meta name="geo.placename" content="Pune, Maharashtra, India">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://cadbeaver.com/about.html">
+    <link rel="manifest" href="manifest.json?v=1">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8C55JPQ0B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T8C55JPQ0B');
+    </script>
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/png" href="site-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" href="site-icon.png?v=2">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cadbeaver.com/about.html">
+    <meta property="og:site_name" content="Cadbeaver">
+    <meta property="og:title" content="About Cadbeaver — Mechanical Engineering &amp; Software Consultancy">
+    <meta property="og:description" content="Founded by Piyush Jitendra Dabhade in Pune, India. Bridging shop-floor mechanical precision with custom industrial software and AI automation.">
+    <meta property="og:image" content="https://cadbeaver.com/preview-banner.png?v=1">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "@id": "https://cadbeaver.com/about.html",
+      "url": "https://cadbeaver.com/about.html",
+      "name": "About Cadbeaver",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Cadbeaver",
+        "url": "https://cadbeaver.com/",
+        "founder": {
+          "@type": "Person",
+          "name": "Piyush Jitendra Dabhade",
+          "jobTitle": "Founder"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        }
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="pages.css?v=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+            <span>cadbeaver</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#cases">Engineering Cases</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+        </ul>
+        <button class="nav-action-btn" onclick="openContactModal()">Contact Us</button>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="hero-top-badge"><span></span>ABOUT CADBEAVER // PUNE, INDIA</div>
+        <h1 class="subpage-title">Bridging Physical Manufacturing &amp; Digital Engineering Precision</h1>
+        <p class="subpage-subtitle">Headquartered in Pune, Maharashtra, Cadbeaver is a multidisciplinary engineering and industrial software consultancy built to help OEMs, machinery builders, and factories move from complex technical challenges to production-ready execution without rework.</p>
+
+        <div class="subpage-hero-actions">
+            <button class="btn-pill btn-primary" onclick="openContactModal()">
+                <span>Discuss Your Project</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+            <a href="services.html" class="btn-pill btn-secondary">
+                <span>Explore Deliverables</span>
+            </a>
+        </div>
+
+        <div class="trust-metrics-bar">
+            <div class="trust-metric-card mnc-reveal">
+                <div class="trust-metric-val">98.4%</div>
+                <div class="trust-metric-lbl">DFM First-Pass Yield</div>
+            </div>
+            <div class="trust-metric-card mnc-reveal">
+                <div class="trust-metric-val">ISO / ASME</div>
+                <div class="trust-metric-lbl">Global GD&amp;T Standards</div>
+            </div>
+            <div class="trust-metric-card mnc-reveal">
+                <div class="trust-metric-val">100% NDA</div>
+                <div class="trust-metric-lbl">Client IP Ownership</div>
+            </div>
+            <div class="trust-metric-card mnc-reveal">
+                <div class="trust-metric-val">IST / Global</div>
+                <div class="trust-metric-lbl">Pune HQ, Worldwide Delivery</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FOUNDER & LEADERSHIP -->
+    <section class="subpage-section">
+        <div class="mnc-card mnc-card-dark founder-card mnc-reveal">
+            <div class="founder-monogram">
+                PD
+                <small>Founder</small>
+            </div>
+            <div>
+                <div class="service-number" style="margin-bottom: 8px;">LEADERSHIP &amp; VISION</div>
+                <h2 class="mnc-card-title" style="font-size: 28px; margin-bottom: 10px;">Piyush Jitendra Dabhade</h2>
+                <p class="mnc-card-desc" style="max-width: 780px;">Founder of Cadbeaver. Established with a clear focus: eliminating the disconnect between mechanical design offices, shop-floor fabrication realities, and custom automation software. Under his leadership, Cadbeaver delivers verifiable calculations, fabrication-ready engineering packages, Special Purpose Machines (SPM), and purpose-built operational software under one accountable roof.</p>
+                <div class="founder-meta-row">
+                    <span class="founder-pill">Founder &amp; Director — Cadbeaver</span>
+                    <span class="founder-pill">Pune, Maharashtra, India</span>
+                    <span class="founder-pill">Mechanical &amp; Digital Systems</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY & REGIONAL COVERAGE -->
+    <section class="subpage-section">
+        <div class="bento-grid-12">
+            <div class="mnc-card col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">OUR ENGINEERING PRINCIPLE</div>
+                    <h3 class="mnc-card-title">Designed for the Shop Floor, Not Just the Screen</h3>
+                    <p class="mnc-card-desc" style="margin-top: 10px;">Every shaft calculation, tolerance stack-up, fabrication drawing, and automation module undergoes rigorous verification before dispatch. We focus purely on functional performance, ease of fabrication, and long-term machine reliability.</p>
+                </div>
+                <div class="service-tags">
+                    <span class="service-tag">Zero-Rework Drawings</span>
+                    <span class="service-tag">Verified Torque &amp; Load Math</span>
+                    <span class="service-tag">Manufacturable Tolerances</span>
+                </div>
+            </div>
+
+            <div class="mnc-card col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">OPERATIONAL PRESENCE</div>
+                    <h3 class="mnc-card-title">Pune Industrial Hub to Global Client Floors</h3>
+                    <p class="mnc-card-desc" style="margin-top: 10px;">Operating from Pune, Maharashtra — one of India's premier automotive and industrial engineering corridors — we collaborate seamlessly with domestic manufacturing clusters as well as international teams across Europe, North America, and the Middle East.</p>
+                </div>
+                <div class="service-tags">
+                    <span class="service-tag">Pune, Maharashtra HQ</span>
+                    <span class="service-tag">IST + Global Timezone Sync</span>
+                    <span class="service-tag">Dedicated Project Channels</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-STEP DELIVERY WORKFLOW -->
+    <section class="subpage-section">
+        <div class="subpage-section-head">
+            <div class="subpage-eyebrow">HOW WE DELIVER</div>
+            <h2 class="subpage-h2">Enterprise Execution Workflow</h2>
+        </div>
+
+        <div class="process-grid-4">
+            <div class="process-step-card mnc-reveal">
+                <div class="process-step-num">STEP 01</div>
+                <h3 class="process-step-title">Mutual NDA &amp; Scoping</h3>
+                <p class="process-step-desc">Before receiving technical specs or reference files, we execute a strict mutual NDA and lock down exact performance metrics, tolerances, and delivery milestones.</p>
+            </div>
+            <div class="process-step-card mnc-reveal">
+                <div class="process-step-num">STEP 02</div>
+                <h3 class="process-step-title">Engineering Sizing</h3>
+                <p class="process-step-desc">We validate shaft strength, torque capacity, bearing fatigue ratings (L10h), drive ratios, and structural stability mathematically prior to detailed assembly modeling.</p>
+            </div>
+            <div class="process-step-card mnc-reveal">
+                <div class="process-step-num">STEP 03</div>
+                <h3 class="process-step-title">Design &amp; DFM Review</h3>
+                <p class="process-step-desc">Structured design checkpoints allow your plant engineers to inspect kinematics, clearances, assembly order, and material feasibility before release.</p>
+            </div>
+            <div class="process-step-card mnc-reveal">
+                <div class="process-step-num">STEP 04</div>
+                <h3 class="process-step-title">Production Dispatch</h3>
+                <p class="process-step-desc">You receive complete production packages: universal 3D assemblies, GD&amp;T fabrication prints, laser DXF flat patterns, BOMs, or deployed software codebases.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENGAGEMENT MODELS -->
+    <section class="subpage-section">
+        <div class="subpage-section-head">
+            <div class="subpage-eyebrow">FLEXIBLE PARTNERSHIPS</div>
+            <h2 class="subpage-h2">Client Engagement Models</h2>
+        </div>
+
+        <div class="bento-grid-12">
+            <div class="mnc-card col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">01 / TURNKEY SCOPE</div>
+                    <h3 class="mnc-card-title">Fixed-Scope Project Delivery</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Ideal for defined machine designs, conveyor packages, reverse engineering tasks, custom costing tools, or fabrication drawing sets with agreed milestone schedules.</p>
+                </div>
+                <span class="service-tag" style="align-self: flex-start;">Fixed Timeline &amp; Quote</span>
+            </div>
+
+            <div class="mnc-card mnc-card-dark col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">02 / CONTINUOUS SUPPORT</div>
+                    <h3 class="mnc-card-title">Dedicated Engineering Retainer</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Seamless extension of your internal engineering department for ongoing product revisions, SPM development, BOM standardization, and factory automation.</p>
+                </div>
+                <span class="service-tag" style="align-self: flex-start;">Priority Bandwidth</span>
+            </div>
+
+            <div class="mnc-card col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">03 / CUSTOM DIGITAL</div>
+                    <h3 class="mnc-card-title">Industrial Automation &amp; Software</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Purpose-built drawing automation workflows (AutoDraw), automated machine estimation engines (AutoCosting), live telemetry dashboards, and vision quality units.</p>
+                </div>
+                <span class="service-tag" style="align-self: flex-start;">End-to-End Deployment</span>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="contact-banner">
+            <h2 style="font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -1px;">Let's Build Robust Engineering &amp; Smart Systems Together</h2>
+            <p style="color: var(--text-muted); max-width: 560px; font-size: 16px;">Connect with Cadbeaver in Pune for mechanical machine design, custom industrial software, and intelligent AI automation.</p>
+            <button class="contact-btn-large" onclick="openContactModal()">
+                <span>Let's Get In Touch / Get a Quote</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="site-footer-bottom">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 14px;">
+                    <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+                    <span>cadbeaver</span>
+                </div>
+                <p>Providing production-ready mechanical designs, custom industrial software, and intelligent automation systems from Pune, India.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Capabilities Detail</a></li>
+                    <li><a href="index.html#cases">Our Cases</a></li>
+                    <li><a href="nda-security.html">NDA &amp; Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Key Services</h5>
+                <ul>
+                    <li><a href="services.html#mechanical">Mechanical Design &amp; SPM</a></li>
+                    <li><a href="services.html#drafting">Digital Modeling &amp; Detailing</a></li>
+                    <li><a href="services.html#software">Custom Industrial Software</a></li>
+                    <li><a href="services.html#ai">AI Automation &amp; Vision Systems</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Direct Reach</h5>
+                <ul>
+                    <li>
+                        <a href="tel:+919172411202">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            <span>+91 9172411202</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@cadbeaver.com">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span>hello@cadbeaver.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/company/cadbeaver" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright-bar">
+            <span>&copy; 2026 Cadbeaver. All rights reserved. &middot; Pune, India</span>
+            <span>
+                <a href="nda-security.html" style="color:inherit;text-decoration:none;">NDA &amp; Security</a> &middot;
+                <a href="privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a> &middot;
+                <a href="terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            <h3 class="modal-title">Get a Quote / Contact Details</h3>
+            <p class="modal-subtitle">Direct channels &amp; quick inquiry form for mechanical, software, or AI automation requirements.</p>
+            <div class="modal-direct-channels">
+                <a href="tel:+919172411202" class="channel-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Call: +91 9172411202</span>
+                </a>
+                <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver,%20I%20want%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="channel-box">
+                    <svg width="16" height="16" fill="#25D366" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                    </svg>
+                    <span>WhatsApp Chat</span>
+                </a>
+            </div>
+            <form onsubmit="handleQuoteSubmit(event)">
+                <div class="form-group">
+                    <label>Name / Company</label>
+                    <input type="text" id="custName" placeholder="Your Name or Company" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email / Phone</label>
+                    <input type="text" id="custContact" placeholder="email@example.com or Phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Service Category</label>
+                    <select id="custService">
+                        <option value="01 — Engineering Design & Development">01 — Engineering Design & Development</option>
+                        <option value="02 — Digital Modeling & Technical Drafting">02 — Digital Modeling & Technical Drafting</option>
+                        <option value="03 — Engineering & Technical Services">03 — Engineering & Technical Services</option>
+                        <option value="04 — Manufacturing & Production Support">04 — Manufacturing & Production Support</option>
+                        <option value="05 — Material Handling & Industrial Equipment">05 — Material Handling & Industrial Equipment</option>
+                        <option value="06 — Custom Engineering Solutions">06 — Custom Engineering Solutions</option>
+                        <option value="07 — Custom Industrial Software & Dashboards">07 — Custom Industrial Software & Dashboards</option>
+                        <option value="08 — AI Automation & Intelligent Systems">08 — AI Automation & Intelligent Systems</option>
+                        <option value="09 — Full Turnkey Engineering (Mechanical + AI/Software)">09 — Full Turnkey Engineering (Mechanical + AI/Software)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Inquiry Message</label>
+                    <textarea id="custMsg" rows="3" placeholder="Briefly describe your requirements..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn">Send Inquiry directly to hello@cadbeaver.com</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="pages.js?v=1.0"></script>
+</body>
+
+</html>

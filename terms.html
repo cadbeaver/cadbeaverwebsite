@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function () {
+            var lastMode = '';
+            function syncViewport(force) {
+                var meta = document.querySelector('meta[name="viewport"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'viewport';
+                    document.head.appendChild(meta);
+                }
+                var screenW = window.screen.width;
+                var innerW = window.innerWidth;
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
+                if (effectiveW > 0) {
+                    var scale = Number((effectiveW / 768).toFixed(4));
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                }
+            }
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
+        })();
+    </script>
+    <title>Terms of Service — Cadbeaver</title>
+    <meta name="description" content="Terms of Service for Cadbeaver engineering design, custom machinery specifications, and industrial software development engagements.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://cadbeaver.com/terms.html">
+    <link rel="manifest" href="manifest.json?v=1">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8C55JPQ0B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T8C55JPQ0B');
+    </script>
+
+    <link rel="icon" type="image/png" href="site-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" href="site-icon.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="pages.css?v=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+            <span>cadbeaver</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#cases">Engineering Cases</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="nav-action-btn" onclick="openContactModal()">Contact Us</button>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="hero-top-badge"><span></span>COMMERCIAL &amp; ENGINEERING TERMS</div>
+        <h1 class="subpage-title">Terms of Service</h1>
+        <p class="subpage-subtitle">Effective Date: December 2026 &middot; Standard commercial framework governing website usage and project engagements with Cadbeaver.</p>
+    </header>
+
+    <section class="subpage-section">
+        <div class="legal-card mnc-reveal">
+            <div class="legal-block">
+                <h2>1. Scope of Engineering &amp; Software Engagements</h2>
+                <p>All commercial mechanical design, 3D modeling, Special Purpose Machine (SPM) engineering, manufacturing drawings, calculations, custom software tools, and AI automation deliveries are governed by the mutually accepted written quotation, scope of work (SOW), and delivery milestone schedule agreed between Cadbeaver and the Client.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>2. Website Technical Information &amp; Demonstrations</h2>
+                <p>Telemetry benchmarks, simulation animations, and capability metrics displayed on cadbeaver.com represent illustrative technical engineering models. Final guaranteed load ratings, cycle speeds, tolerances, and materials are specified explicitly per project within signed client deliverables.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>3. Intellectual Property Ownership</h2>
+                <p>Upon full settlement of agreed milestone fees, complete commercial ownership of all bespoke deliverables—including 3D assemblies, fabrication drawings, DXF profiles, calculations, and client-commissioned software codebases—transfers to the Client, subject to standard pre-existing general utilities where applicable.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>4. Client Review &amp; Manufacturing Approval</h2>
+                <p>Clients are encouraged to review final engineering drawings, tolerances, BOM specifications, and design sign-offs prior to bulk workshop fabrication or physical commissioning. Scope modifications requested after milestone sign-off are quoted transparently as change requests.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>5. Governing Jurisdiction &amp; Contact</h2>
+                <p>These terms are administered from Cadbeaver's headquarters in Pune, Maharashtra, India. For questions regarding commercial agreements, custom SLAs, or NDAs, contact <a href="mailto:hello@cadbeaver.com" style="color: #0F1318; font-weight: 600;">hello@cadbeaver.com</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="site-footer-bottom">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 14px;">
+                    <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+                    <span>cadbeaver</span>
+                </div>
+                <p>Providing production-ready mechanical designs, custom industrial software, and intelligent automation systems from Pune, India.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Capabilities Detail</a></li>
+                    <li><a href="nda-security.html">NDA &amp; Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Key Services</h5>
+                <ul>
+                    <li><a href="services.html#mechanical">Mechanical Design &amp; SPM</a></li>
+                    <li><a href="services.html#drafting">Digital Modeling &amp; Detailing</a></li>
+                    <li><a href="services.html#software">Custom Industrial Software</a></li>
+                    <li><a href="services.html#ai">AI Automation &amp; Vision Systems</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Direct Reach</h5>
+                <ul>
+                    <li><a href="tel:+919172411202"><span>+91 9172411202</span></a></li>
+                    <li><a href="mailto:hello@cadbeaver.com"><span>hello@cadbeaver.com</span></a></li>
+                    <li><a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a></li>
+                    <li><a href="https://www.linkedin.com/company/cadbeaver" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright-bar">
+            <span>&copy; 2026 Cadbeaver. All rights reserved. &middot; Pune, India</span>
+            <span>
+                <a href="nda-security.html" style="color:inherit;text-decoration:none;">NDA &amp; Security</a> &middot;
+                <a href="privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a> &middot;
+                <a href="terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            <h3 class="modal-title">Get a Quote / Contact Details</h3>
+            <p class="modal-subtitle">Direct channels &amp; quick inquiry form for mechanical, software, or AI automation requirements.</p>
+            <div class="modal-direct-channels">
+                <a href="tel:+919172411202" class="channel-box"><span>Call: +91 9172411202</span></a>
+                <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer" class="channel-box"><span>WhatsApp Chat</span></a>
+            </div>
+            <form onsubmit="handleQuoteSubmit(event)">
+                <div class="form-group"><label>Name / Company</label><input type="text" id="custName" placeholder="Your Name or Company" required></div>
+                <div class="form-group"><label>Contact Email / Phone</label><input type="text" id="custContact" placeholder="email@example.com or Phone" required></div>
+                <div class="form-group">
+                    <label>Service Category</label>
+                    <select id="custService">
+                        <option value="01 — Engineering Design & Development">01 — Engineering Design & Development</option>
+                        <option value="02 — Digital Modeling & Technical Drafting">02 — Digital Modeling & Technical Drafting</option>
+                        <option value="03 — Engineering & Technical Services">03 — Engineering & Technical Services</option>
+                        <option value="04 — Manufacturing & Production Support">04 — Manufacturing & Production Support</option>
+                        <option value="05 — Material Handling & Industrial Equipment">05 — Material Handling & Industrial Equipment</option>
+                        <option value="06 — Custom Engineering Solutions">06 — Custom Engineering Solutions</option>
+                        <option value="07 — Custom Industrial Software & Dashboards">07 — Custom Industrial Software & Dashboards</option>
+                        <option value="08 — AI Automation & Intelligent Systems">08 — AI Automation & Intelligent Systems</option>
+                        <option value="09 — Full Turnkey Engineering (Mechanical + AI/Software)">09 — Full Turnkey Engineering (Mechanical + AI/Software)</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Inquiry Message</label><textarea id="custMsg" rows="3" placeholder="Briefly describe your requirements..." required></textarea></div>
+                <button type="submit" class="form-submit-btn">Send Inquiry directly to hello@cadbeaver.com</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="pages.js?v=1.0"></script>
+</body>
+
+</html>

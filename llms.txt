@@ -12,7 +12,7 @@ Cadbeaver (https://cadbeaver.com) is an engineering consultancy that bridges dig
    - Industrial product development and structural design optimization.
 
 2. **Digital Modeling & Technical Drafting**:
-   - Parametric 3D CAD digital modeling (SolidWorks, Inventor, Creo, NX, Fusion 360).
+   - Parametric 3D digital modeling and production-ready assemblies.
    - High-precision 2D drafting with full GD&T (Geometric Dimensioning & Tolerancing, ASME Y14.5).
    - Complete fabrication drawings, sub-assembly prints, BOM (Bill of Materials), and CAD format migration (STEP, IGES, DXF, DWG).
    - 3D laser-scan reverse engineering and legacy drawing modernization.
@@ -51,7 +51,13 @@ Cadbeaver (https://cadbeaver.com) is an engineering consultancy that bridges dig
 - **Precision Automated SPM Workstation**: 1,200 parts/hr multi-axis synchronized assembly workstation with sub-second parts transfer.
 - **Heavy Industrial Turbine Drive Shaft**: 3,600 RPM rated, non-linear torsional stress redistribution.
 
-## Additional Dossier & Technical Specs
+## Leadership & Pages
+- **Founder**: Piyush Jitendra Dabhade
+- **About & Workflow**: https://cadbeaver.com/about.html
+- **Capabilities & Deliverables**: https://cadbeaver.com/services.html
+- **NDA & IP Security**: https://cadbeaver.com/nda-security.html
+- **Privacy Policy**: https://cadbeaver.com/privacy-policy.html
+- **Terms of Service**: https://cadbeaver.com/terms.html
 - **Full Technical Specification & Case Studies**: https://cadbeaver.com/llms-full.txt
 
 ## Contact & Consultation

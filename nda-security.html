@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function () {
+            var lastMode = '';
+            function syncViewport(force) {
+                var meta = document.querySelector('meta[name="viewport"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'viewport';
+                    document.head.appendChild(meta);
+                }
+                var screenW = window.screen.width;
+                var innerW = window.innerWidth;
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
+                if (effectiveW > 0) {
+                    var scale = Number((effectiveW / 768).toFixed(4));
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                }
+            }
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
+        })();
+    </script>
+    <title>NDA, IP Ownership &amp; Data Security — Cadbeaver</title>
+    <meta name="description" content="How Cadbeaver safeguards proprietary client machine designs, manufacturing drawings, custom software codebases, and intellectual property under strict mutual NDA.">
+    <meta name="author" content="Cadbeaver Engineering">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://cadbeaver.com/nda-security.html">
+    <link rel="manifest" href="manifest.json?v=1">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8C55JPQ0B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T8C55JPQ0B');
+    </script>
+
+    <link rel="icon" type="image/png" href="site-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" href="site-icon.png?v=2">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cadbeaver.com/nda-security.html">
+    <meta property="og:site_name" content="Cadbeaver">
+    <meta property="og:title" content="NDA, IP Ownership &amp; Data Security — Cadbeaver">
+    <meta property="og:description" content="Strict Non-Disclosure Agreements, 100% Client IP Ownership, and isolated technical data handling for industrial engineering &amp; custom software projects.">
+    <meta property="og:image" content="https://cadbeaver.com/preview-banner.png?v=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="pages.css?v=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+            <span>cadbeaver</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#cases">Engineering Cases</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="nav-action-btn" onclick="openContactModal()">Contact Us</button>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="hero-top-badge"><span></span>IP PROTECTION &amp; ENTERPRISE TRUST</div>
+        <h1 class="subpage-title">Confidentiality, Mutual NDA &amp; 100% Client IP Ownership</h1>
+        <p class="subpage-subtitle">Industrial assemblies, proprietary process logic, and custom machine concepts represent core business advantages. Cadbeaver operates with strict confidentiality controls designed for OEMs and enterprise manufacturers.</p>
+    </header>
+
+    <section class="subpage-section">
+        <div class="bento-grid-12">
+            <div class="mnc-card mnc-card-dark col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">01 / BEFORE PROJECT KICKOFF</div>
+                    <h2 class="mnc-card-title">Mutual Non-Disclosure Agreement (NDA)</h2>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">We execute a legally binding mutual NDA prior to viewing reference layouts, assemblies, factory floor constraints, or costing structures.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Signable Standard Mutual NDA Provided</li>
+                    <li><span class="deliverable-dot"></span>Accepts Client Corporate NDA Templates</li>
+                </ul>
+            </div>
+
+            <div class="mnc-card col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">02 / INTELLECTUAL PROPERTY</div>
+                    <h2 class="mnc-card-title">100% Full Client Ownership of Deliverables</h2>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Every engineered design, calculation sheet, fabrication drawing, 3D assembly, and bespoke client software codebase belongs exclusively to the commissioning client upon project completion.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Exclusive Commercial Rights Transferred</li>
+                    <li><span class="deliverable-dot"></span>Zero Reuse or Resale to Competitors</li>
+                </ul>
+            </div>
+
+            <div class="mnc-card col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">03 / DATA ISOLATION</div>
+                    <h3 class="mnc-card-title">Controlled Access Storage</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Client packages, native engineering files, and technical dossiers remain isolated per client project without public indexing or shared open repositories.</p>
+                </div>
+            </div>
+
+            <div class="mnc-card col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">04 / SHOWCASE ETHICS</div>
+                    <h3 class="mnc-card-title">Zero Unauthorized Portfolio Display</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Real client drawings, proprietary machine geometry, or confidential metrics are never published publicly unless explicitly authorized in writing by the client.</p>
+                </div>
+            </div>
+
+            <div class="mnc-card col-span-4 mnc-reveal">
+                <div>
+                    <div class="service-number">05 / DATA PURGE OPTION</div>
+                    <h3 class="mnc-card-title">Archive &amp; Removal Protocol</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Upon written request after handoff and final manufacturing approval, Cadbeaver can purge temporary project working copies from internal workstations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="contact-banner">
+            <h2 style="font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -1px;">Request Our Standard Mutual NDA</h2>
+            <p style="color: var(--text-muted); max-width: 560px; font-size: 16px;">Write to hello@cadbeaver.com or open a direct consultation request to initiate confidential scoping.</p>
+            <button class="contact-btn-large" onclick="openContactModal()">
+                <span>Let's Get In Touch / Request NDA</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="site-footer-bottom">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 14px;">
+                    <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+                    <span>cadbeaver</span>
+                </div>
+                <p>Providing production-ready mechanical designs, custom industrial software, and intelligent automation systems from Pune, India.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Capabilities Detail</a></li>
+                    <li><a href="index.html#cases">Our Cases</a></li>
+                    <li><a href="nda-security.html">NDA &amp; Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Key Services</h5>
+                <ul>
+                    <li><a href="services.html#mechanical">Mechanical Design &amp; SPM</a></li>
+                    <li><a href="services.html#drafting">Digital Modeling &amp; Detailing</a></li>
+                    <li><a href="services.html#software">Custom Industrial Software</a></li>
+                    <li><a href="services.html#ai">AI Automation &amp; Vision Systems</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Direct Reach</h5>
+                <ul>
+                    <li><a href="tel:+919172411202"><span>+91 9172411202</span></a></li>
+                    <li><a href="mailto:hello@cadbeaver.com"><span>hello@cadbeaver.com</span></a></li>
+                    <li><a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a></li>
+                    <li><a href="https://www.linkedin.com/company/cadbeaver" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright-bar">
+            <span>&copy; 2026 Cadbeaver. All rights reserved. &middot; Pune, India</span>
+            <span>
+                <a href="nda-security.html" style="color:inherit;text-decoration:none;">NDA &amp; Security</a> &middot;
+                <a href="privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a> &middot;
+                <a href="terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            <h3 class="modal-title">Get a Quote / Request NDA</h3>
+            <p class="modal-subtitle">Direct channels &amp; quick inquiry form for confidential engineering discussions.</p>
+            <div class="modal-direct-channels">
+                <a href="tel:+919172411202" class="channel-box"><span>Call: +91 9172411202</span></a>
+                <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver,%20I%20want%20to%20discuss%20a%20project%20under%20NDA." target="_blank" rel="noopener noreferrer" class="channel-box"><span>WhatsApp Chat</span></a>
+            </div>
+            <form onsubmit="handleQuoteSubmit(event)">
+                <div class="form-group">
+                    <label>Name / Company</label>
+                    <input type="text" id="custName" placeholder="Your Name or Company" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email / Phone</label>
+                    <input type="text" id="custContact" placeholder="email@example.com or Phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Service Category</label>
+                    <select id="custService">
+                        <option value="01 — Engineering Design & Development">01 — Engineering Design & Development</option>
+                        <option value="02 — Digital Modeling & Technical Drafting">02 — Digital Modeling & Technical Drafting</option>
+                        <option value="03 — Engineering & Technical Services">03 — Engineering & Technical Services</option>
+                        <option value="04 — Manufacturing & Production Support">04 — Manufacturing & Production Support</option>
+                        <option value="05 — Material Handling & Industrial Equipment">05 — Material Handling & Industrial Equipment</option>
+                        <option value="06 — Custom Engineering Solutions">06 — Custom Engineering Solutions</option>
+                        <option value="07 — Custom Industrial Software & Dashboards">07 — Custom Industrial Software & Dashboards</option>
+                        <option value="08 — AI Automation & Intelligent Systems">08 — AI Automation & Intelligent Systems</option>
+                        <option value="09 — Full Turnkey Engineering (Mechanical + AI/Software)">09 — Full Turnkey Engineering (Mechanical + AI/Software)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Inquiry Message</label>
+                    <textarea id="custMsg" rows="3" placeholder="Briefly describe your requirements..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn">Send Inquiry directly to hello@cadbeaver.com</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="pages.js?v=1.0"></script>
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function () {
+            var lastMode = '';
+            function syncViewport(force) {
+                var meta = document.querySelector('meta[name="viewport"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'viewport';
+                    document.head.appendChild(meta);
+                }
+                var screenW = window.screen.width;
+                var innerW = window.innerWidth;
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
+                if (effectiveW > 0) {
+                    var scale = Number((effectiveW / 768).toFixed(4));
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                }
+            }
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
+        })();
+    </script>
+    <title>Privacy Policy — Cadbeaver</title>
+    <meta name="description" content="Privacy Policy for Cadbeaver (cadbeaver.com) detailing website analytics, inquiry contact handling, and client data protection.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://cadbeaver.com/privacy-policy.html">
+    <link rel="manifest" href="manifest.json?v=1">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8C55JPQ0B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T8C55JPQ0B');
+    </script>
+
+    <link rel="icon" type="image/png" href="site-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" href="site-icon.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="pages.css?v=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+            <span>cadbeaver</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#cases">Engineering Cases</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="nav-action-btn" onclick="openContactModal()">Contact Us</button>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="hero-top-badge"><span></span>LEGAL &amp; COMPLIANCE</div>
+        <h1 class="subpage-title">Privacy Policy</h1>
+        <p class="subpage-subtitle">Effective Date: December 2026 &middot; Applies to https://cadbeaver.com operated by Cadbeaver (Pune, Maharashtra, India).</p>
+    </header>
+
+    <section class="subpage-section">
+        <div class="legal-card mnc-reveal">
+            <div class="legal-block">
+                <h2>1. Information We Collect</h2>
+                <p>When you visit Cadbeaver or communicate with us, we only collect information that you voluntarily share or standard anonymous web usage telemetry:</p>
+                <ul>
+                    <li><strong>Direct Inquiry Information:</strong> Name, company name, email address, phone number, and project requirements provided when emailing <code>hello@cadbeaver.com</code>, calling <code>+91 9172411202</code>, or messaging via WhatsApp.</li>
+                    <li><strong>Website Analytics:</strong> Aggregated, non-personally-identifying visit insights collected via Google Analytics 4 (Measurement ID <code>G-T8C55JPQ0B</code>) to understand traffic patterns, geography, and website performance.</li>
+                </ul>
+            </div>
+
+            <div class="legal-block">
+                <h2>2. How We Use Information</h2>
+                <p>Information provided during inquiries is used strictly to evaluate project feasibility, prepare technical quotations, execute Mutual Non-Disclosure Agreements (NDAs), and communicate with you regarding requested engineering or software deliverables.</p>
+                <p style="margin-top: 8px;">Cadbeaver does <strong>not</strong> sell, rent, or distribute client contact information or inquiry content to third-party marketing brokers.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>3. Confidentiality of Technical Files &amp; Drawings</h2>
+                <p>Any engineering specifications, 3D/2D files, manufacturing constraints, or software requirements submitted for quotation or active delivery are treated as strictly confidential client property. See our <a href="nda-security.html" style="color: #0F1318; font-weight: 600;">NDA &amp; IP Security Policy</a> for complete details.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>4. Cookies &amp; Analytics Controls</h2>
+                <p>Standard analytics cookies help measure aggregate page views and user device compatibility. You can restrict or clear cookies at any time through your browser settings without impacting access to public service information.</p>
+            </div>
+
+            <div class="legal-block">
+                <h2>5. Data Access, Correction &amp; Deletion Requests</h2>
+                <p>Clients and website visitors may request confirmation, update, or deletion of any stored inquiry correspondence by writing directly to <a href="mailto:hello@cadbeaver.com" style="color: #0F1318; font-weight: 600;">hello@cadbeaver.com</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="site-footer-bottom">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 14px;">
+                    <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+                    <span>cadbeaver</span>
+                </div>
+                <p>Providing production-ready mechanical designs, custom industrial software, and intelligent automation systems from Pune, India.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Capabilities Detail</a></li>
+                    <li><a href="nda-security.html">NDA &amp; Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Key Services</h5>
+                <ul>
+                    <li><a href="services.html#mechanical">Mechanical Design &amp; SPM</a></li>
+                    <li><a href="services.html#drafting">Digital Modeling &amp; Detailing</a></li>
+                    <li><a href="services.html#software">Custom Industrial Software</a></li>
+                    <li><a href="services.html#ai">AI Automation &amp; Vision Systems</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Direct Reach</h5>
+                <ul>
+                    <li><a href="tel:+919172411202"><span>+91 9172411202</span></a></li>
+                    <li><a href="mailto:hello@cadbeaver.com"><span>hello@cadbeaver.com</span></a></li>
+                    <li><a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a></li>
+                    <li><a href="https://www.linkedin.com/company/cadbeaver" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright-bar">
+            <span>&copy; 2026 Cadbeaver. All rights reserved. &middot; Pune, India</span>
+            <span>
+                <a href="nda-security.html" style="color:inherit;text-decoration:none;">NDA &amp; Security</a> &middot;
+                <a href="privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a> &middot;
+                <a href="terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            <h3 class="modal-title">Get a Quote / Contact Details</h3>
+            <p class="modal-subtitle">Direct channels &amp; quick inquiry form for mechanical, software, or AI automation requirements.</p>
+            <div class="modal-direct-channels">
+                <a href="tel:+919172411202" class="channel-box"><span>Call: +91 9172411202</span></a>
+                <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer" class="channel-box"><span>WhatsApp Chat</span></a>
+            </div>
+            <form onsubmit="handleQuoteSubmit(event)">
+                <div class="form-group"><label>Name / Company</label><input type="text" id="custName" placeholder="Your Name or Company" required></div>
+                <div class="form-group"><label>Contact Email / Phone</label><input type="text" id="custContact" placeholder="email@example.com or Phone" required></div>
+                <div class="form-group">
+                    <label>Service Category</label>
+                    <select id="custService">
+                        <option value="01 — Engineering Design & Development">01 — Engineering Design & Development</option>
+                        <option value="02 — Digital Modeling & Technical Drafting">02 — Digital Modeling & Technical Drafting</option>
+                        <option value="03 — Engineering & Technical Services">03 — Engineering & Technical Services</option>
+                        <option value="04 — Manufacturing & Production Support">04 — Manufacturing & Production Support</option>
+                        <option value="05 — Material Handling & Industrial Equipment">05 — Material Handling & Industrial Equipment</option>
+                        <option value="06 — Custom Engineering Solutions">06 — Custom Engineering Solutions</option>
+                        <option value="07 — Custom Industrial Software & Dashboards">07 — Custom Industrial Software & Dashboards</option>
+                        <option value="08 — AI Automation & Intelligent Systems">08 — AI Automation & Intelligent Systems</option>
+                        <option value="09 — Full Turnkey Engineering (Mechanical + AI/Software)">09 — Full Turnkey Engineering (Mechanical + AI/Software)</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Inquiry Message</label><textarea id="custMsg" rows="3" placeholder="Briefly describe your requirements..." required></textarea></div>
+                <button type="submit" class="form-submit-btn">Send Inquiry directly to hello@cadbeaver.com</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="pages.js?v=1.0"></script>
+</body>
+
+</html>

@@ -5,6 +5,7 @@
 ## 1. Company Overview
 Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering consultancy and industrial software developer based in **Pune, Maharashtra, India**. We bridge digital parametric CAD modeling, analytical engineering calculations, and shop-floor manufacturing with custom industrial automation software and edge AI systems.
 
+- **Founder**: Piyush Jitendra Dabhade
 - **Headquarters**: Pune, Maharashtra, India
 - **Service Coverage**: Pune, Maharashtra, India & International Clients Worldwide
 - **Primary Domains**: Mechanical Design Engineering, 3D CAD Modeling & 2D GD&T Drafting, Special Purpose Machines (SPM), Design for Manufacturing (DFM), Material Handling & Screw Conveyors, FEA Simulation, Custom Industrial Software, Edge AI Computer Vision.
@@ -19,7 +20,7 @@ Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering cons
 - Complete product development cycles tailored to heavy industrial operating conditions.
 
 ### 02. Digital Modeling & Technical Drafting
-- Parametric 3D CAD modeling (SolidWorks, Inventor, Creo, Siemens NX, Fusion 360).
+- Parametric 3D digital modeling and assemblies for precision mechanical components and machinery.
 - Production-ready 2D fabrication prints conforming to **ISO 2768-m** and **ASME Y14.5 GD&T**.
 - Complete Bill of Materials (BOM), exploded assembly documentation, legacy 2D-to-3D CAD migration, STEP/IGES/DXF/DWG format conversion, and reverse engineering.
 
@@ -92,15 +93,21 @@ Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering cons
   Cadbeaver is headquartered in **Pune, Maharashtra, India**, and works with manufacturing plants, OEMs, and engineering teams across Pune, Maharashtra, all over India, and globally.
 
 - **Q: Does Cadbeaver provide manufacturing-ready CAD files?**  
-  Yes. Deliverables include parametric 3D assemblies (`STEP`, `IGES`, native CAD), ISO 2768-m / ASME Y14.5 2D fabrication prints, complete BOMs, bearing/gear/motor sizing calculations, and 1:1 laser cutting DXF flat patterns.
+  Yes. Deliverables include parametric 3D assemblies (`STEP`, `IGES`), ISO 2768-m / ASME Y14.5 2D fabrication prints, complete BOMs, bearing/gear/motor sizing calculations, and 1:1 laser cutting DXF flat patterns.
 
 - **Q: How can we request a quote or technical consultation?**  
   Contact Cadbeaver via email at `hello@cadbeaver.com`, phone/WhatsApp at `+91 9172411202` (`https://wa.me/919172411202`), or through the consultation form at `https://cadbeaver.com/`.
 
 ---
 
-## 5. Direct Contact Information
+## 5. Official Website Pages & Direct Contact
 - **Website**: https://cadbeaver.com
+- **About & Leadership**: https://cadbeaver.com/about.html
+- **Detailed Capabilities**: https://cadbeaver.com/services.html
+- **NDA & IP Security**: https://cadbeaver.com/nda-security.html
+- **Privacy Policy**: https://cadbeaver.com/privacy-policy.html
+- **Terms of Service**: https://cadbeaver.com/terms.html
+- **Founder**: Piyush Jitendra Dabhade
 - **Email**: hello@cadbeaver.com
 - **Phone / WhatsApp**: +91 9172411202
 - **WhatsApp Direct**: https://wa.me/919172411202

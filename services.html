@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=768, maximum-scale=5.0, user-scalable=yes">
+    <script>
+        (function () {
+            var lastMode = '';
+            function syncViewport(force) {
+                var meta = document.querySelector('meta[name="viewport"]');
+                if (!meta) {
+                    meta = document.createElement('meta');
+                    meta.name = 'viewport';
+                    document.head.appendChild(meta);
+                }
+                var screenW = window.screen.width;
+                var innerW = window.innerWidth;
+                var isDesktopSite = innerW >= 900;
+                var effectiveW = (!isDesktopSite && screenW > 0 && screenW < 768) ? screenW : (!isDesktopSite && innerW > 0 && innerW < 768 ? innerW : 0);
+                var nextMode = effectiveW > 0 ? ('m-' + effectiveW) : 'd';
+                if (!force && lastMode === nextMode) return;
+                lastMode = nextMode;
+
+                if (effectiveW > 0) {
+                    var scale = Number((effectiveW / 768).toFixed(4));
+                    meta.setAttribute('content', 'width=768, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=5.0, user-scalable=yes');
+                } else {
+                    meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+                }
+            }
+            syncViewport(true);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () { syncViewport(true); }, 150);
+            });
+        })();
+    </script>
+    <title>Capabilities &amp; Engineering Deliverables — Cadbeaver | Pune, India</title>
+    <meta name="description" content="Detailed mechanical engineering, SPM automation, bulk material handling conveyors, DFM drawings, custom industrial software (AutoDraw, AutoCosting), and Edge AI inspection deliverables by Cadbeaver.">
+    <meta name="author" content="Cadbeaver Engineering">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN-MH">
+    <meta name="geo.placename" content="Pune, Maharashtra, India">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://cadbeaver.com/services.html">
+    <link rel="manifest" href="manifest.json?v=1">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T8C55JPQ0B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T8C55JPQ0B');
+    </script>
+
+    <link rel="icon" type="image/png" href="site-icon.png?v=2">
+    <link rel="shortcut icon" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" href="site-icon.png?v=2">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cadbeaver.com/services.html">
+    <meta property="og:site_name" content="Cadbeaver">
+    <meta property="og:title" content="Engineering Capabilities &amp; Deliverables — Cadbeaver">
+    <meta property="og:description" content="End-to-end mechanical design, SPM custom machinery, bulk conveyors, fabrication deliverables, custom software, and AI vision inspection.">
+    <meta property="og:image" content="https://cadbeaver.com/preview-banner.png?v=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="pages.css?v=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+            <span>cadbeaver</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="index.html#cases">Engineering Cases</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="nav-action-btn" onclick="openContactModal()">Contact Us</button>
+    </nav>
+
+    <header class="subpage-hero">
+        <div class="hero-top-badge"><span></span>ENGINEERING CAPABILITIES &amp; DELIVERABLES</div>
+        <h1 class="subpage-title">What We Engineer, Validate &amp; Deliver to Your Shop Floor</h1>
+        <p class="subpage-subtitle">Every deliverable is structured around manufacturing accuracy, operational uptime, and repeatable assembly—covering complete mechanical design, custom industrial automation software, and AI quality systems.</p>
+        <div class="subpage-hero-actions">
+            <button class="btn-pill btn-primary" onclick="openContactModal()">
+                <span>Request Technical Quote</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+            <a href="nda-security.html" class="btn-pill btn-secondary">
+                <span>View NDA &amp; IP Protection</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MECHANICAL & MODELING PILLARS -->
+    <section class="subpage-section" id="mechanical">
+        <div class="subpage-section-head">
+            <div class="subpage-eyebrow">MECHANICAL ENGINEERING &amp; MANUFACTURING</div>
+            <h2 class="subpage-h2">Core Machine Design &amp; Production Deliverables</h2>
+        </div>
+
+        <div class="bento-grid-12">
+            <!-- 01 -->
+            <div class="mnc-card mnc-card-dark col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">01 / DESIGN &amp; DEVELOPMENT</div>
+                    <h3 class="mnc-card-title">Engineering Design &amp; Machine Development</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Full-cycle industrial machinery and sub-assembly engineering taken cleanly from initial concept kinematics to shop-floor commissioning.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Concept Kinematics &amp; Mechanism Synthesis</li>
+                    <li><span class="deliverable-dot"></span>Complete Assembly &amp; Sub-Assembly Architectures</li>
+                    <li><span class="deliverable-dot"></span>Machine Weight, Footprint &amp; Rigidity Optimization</li>
+                    <li><span class="deliverable-dot"></span>Serviceability &amp; Operator Ergonomics Alignment</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-secondary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('01 — Engineering Design & Development')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 02 -->
+            <div class="mnc-card col-span-6 mnc-reveal" id="drafting">
+                <div>
+                    <div class="service-number">02 / MODELING &amp; DETAILING</div>
+                    <h3 class="mnc-card-title">Digital 3D Modeling &amp; Technical Drafting</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">High-precision digital models and manufacturing documentation engineered to strict international GD&amp;T and dimensional tolerances.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Parametric 3D Digital Assemblies &amp; Parts</li>
+                    <li><span class="deliverable-dot"></span>ISO 2768-m &amp; ASME Y14.5 GD&amp;T Shop Prints</li>
+                    <li><span class="deliverable-dot"></span>Legacy Drawing Modernization &amp; Reverse Engineering</li>
+                    <li><span class="deliverable-dot"></span>Neutral Formats (STEP, IGES, DXF, DWG) &amp; BOM</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-primary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('02 — Digital Modeling & Technical Drafting')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 03 -->
+            <div class="mnc-card col-span-6 mnc-reveal" id="calculations">
+                <div>
+                    <div class="service-number">03 / TECHNICAL CALCULATIONS</div>
+                    <h3 class="mnc-card-title">Engineering Sizing &amp; Structural Validation</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Mathematical verification and analytical validation ensuring continuous operational safety, dynamic balance, and zero premature component fatigue.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Shaft Sizing, Torque &amp; Deflection Calculations</li>
+                    <li><span class="deliverable-dot"></span>Gearbox, Motor, Belt &amp; Chain Drive Selection</li>
+                    <li><span class="deliverable-dot"></span>Bearing Fatigue Life Verification (L10h)</li>
+                    <li><span class="deliverable-dot"></span>Cyclic Stress &amp; Structural Load Validation</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-primary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('03 — Engineering & Technical Services')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 04 -->
+            <div class="mnc-card col-span-6 mnc-reveal" id="dfm">
+                <div>
+                    <div class="service-number">04 / PRODUCTION READY</div>
+                    <h3 class="mnc-card-title">Manufacturing &amp; Production Support (DFM)</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Direct alignment with sheet metal, machining, and welding workflows—eliminating costly workshop trial-and-error.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Design for Manufacturing (DFM) &amp; Assembly (DFA)</li>
+                    <li><span class="deliverable-dot"></span>1:1 Laser Cutting DXF Patterns with Bend Deductions</li>
+                    <li><span class="deliverable-dot"></span>Multi-Axis Machining Readiness &amp; Weldment Prints</li>
+                    <li><span class="deliverable-dot"></span>Structured Bill of Materials (BOM) &amp; Costing Specs</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-primary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('04 — Manufacturing & Production Support')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 05 -->
+            <div class="mnc-card col-span-6 mnc-reveal" id="handling">
+                <div>
+                    <div class="service-number">05 / BULK MATERIAL HANDLING</div>
+                    <h3 class="mnc-card-title">Conveyor Systems &amp; Handling Equipment</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Application-tailored bulk solids transport systems engineered to avoid material jamming, optimize power draw, and extend wear component lifespan.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Progressive-Pitch Trough &amp; Pipe Screw Conveyors</li>
+                    <li><span class="deliverable-dot"></span>Industrial Belt Conveyors &amp; Hopper Mechanisms</li>
+                    <li><span class="deliverable-dot"></span>Pusher Feeders, Screw Feeders &amp; Rotary Air Locks</li>
+                    <li><span class="deliverable-dot"></span>Abrasion-Resistant Flight &amp; Drive Sizing</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-primary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('05 — Material Handling & Industrial Equipment')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 06 -->
+            <div class="mnc-card mnc-card-dark col-span-6 mnc-reveal" id="spm">
+                <div>
+                    <div class="service-number">06 / SPECIAL PURPOSE MACHINES</div>
+                    <h3 class="mnc-card-title">Custom SPM &amp; Automated Workstations</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Tailor-made automated stations, assembly fixtures, and factory equipment upgrades designed directly around your cycle-time targets.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Multi-Axis Automated Assembly Workstations</li>
+                    <li><span class="deliverable-dot"></span>Pneumatic &amp; Hydraulic Clamping Fixtures</li>
+                    <li><span class="deliverable-dot"></span>Existing Machine Retrofits &amp; Throughput Upgrades</li>
+                    <li><span class="deliverable-dot"></span>Sensor Integration &amp; Pneumatic Schematics</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-secondary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('06 — Custom Engineering Solutions')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIGITAL SOFTWARE & AI PILLARS -->
+    <section class="subpage-section" id="software">
+        <div class="subpage-section-head">
+            <div class="subpage-eyebrow">PROPRIETARY DIGITAL SYSTEMS &amp; AI</div>
+            <h2 class="subpage-h2">Custom Industrial Software &amp; Autonomous Inspection</h2>
+        </div>
+
+        <div class="bento-grid-12">
+            <!-- 07 -->
+            <div class="mnc-card col-span-6 mnc-reveal">
+                <div>
+                    <div class="service-number">07 / CUSTOM SOFTWARE</div>
+                    <h3 class="mnc-card-title">Industrial Software &amp; Process Dashboards</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">Custom engineering calculators and factory control dashboards that automate repetitive documentation and deliver live operational clarity.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>AutoDraw: Automated Drawing Generation Utilities</li>
+                    <li><span class="deliverable-dot"></span>AutoCosting: Instant Machine &amp; Part Estimation</li>
+                    <li><span class="deliverable-dot"></span>Conveyor Design Data &amp; Sizing Tools</li>
+                    <li><span class="deliverable-dot"></span>Sub-10ms Real-Time Telemetry &amp; ERP/CRM Dashboards</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-primary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('07 — Custom Industrial Software & Dashboards')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+
+            <!-- 08 -->
+            <div class="mnc-card mnc-card-dark col-span-6 mnc-reveal" id="ai">
+                <div>
+                    <div class="service-number">08 / AI AUTOMATION</div>
+                    <h3 class="mnc-card-title">Intelligent Systems &amp; AI Vision Inspection</h3>
+                    <p class="mnc-card-desc" style="margin-top: 8px;">High-speed optical inspection and autonomous plant logic eliminating manual defect misses and enabling automated audit traceability.</p>
+                </div>
+                <ul class="deliverable-list">
+                    <li><span class="deliverable-dot"></span>Sub-Millimeter Optical Surface Defect Classification</li>
+                    <li><span class="deliverable-dot"></span>High-Speed Automated Pass / Reject Sorting Logic</li>
+                    <li><span class="deliverable-dot"></span>Predictive Cycle Drift &amp; Thermal Fault Alerts</li>
+                    <li><span class="deliverable-dot"></span>Autonomous Plant Workflow &amp; Reporting Agents</li>
+                </ul>
+                <div>
+                    <button class="btn-pill btn-secondary" style="height:40px; padding:0 18px; font-size:13px;" onclick="openContactModal('08 — AI Automation & Intelligent Systems')">Inquire Scope &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES SERVED -->
+    <section class="subpage-section">
+        <div class="mnc-card mnc-reveal">
+            <div>
+                <div class="service-number">SECTOR COVERAGE</div>
+                <h3 class="mnc-card-title">Industries &amp; Manufacturing Verticals Served</h3>
+                <p class="mnc-card-desc" style="margin-top: 6px;">Our engineering frameworks and software systems adapt directly to high-throughput industrial lines across key global manufacturing sectors.</p>
+            </div>
+            <div class="service-tags">
+                <span class="service-tag">Automotive &amp; Tier-1 Components</span>
+                <span class="service-tag">Special Purpose Machinery (OEMs)</span>
+                <span class="service-tag">Bulk Material Handling &amp; Cement</span>
+                <span class="service-tag">Pharmaceutical &amp; Packaging Lines</span>
+                <span class="service-tag">Food Processing &amp; Agri-Machinery</span>
+                <span class="service-tag">Precision Sheet Metal &amp; CNC Job Shops</span>
+                <span class="service-tag">Energy &amp; Rotating Equipment</span>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="contact-banner">
+            <h2 style="font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -1px;">Ready to Scope Your Next Machine or System?</h2>
+            <p style="color: var(--text-muted); max-width: 560px; font-size: 16px;">Share your technical specifications under NDA and receive a clear engineering timeline and deliverable plan.</p>
+            <button class="contact-btn-large" onclick="openContactModal()">
+                <span>Let's Get In Touch / Get a Quote</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="site-footer-bottom">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 14px;">
+                    <img src="logo-beaver.png" alt="cadbeaver logo" class="brand-logo-img">
+                    <span>cadbeaver</span>
+                </div>
+                <p>Providing production-ready mechanical designs, custom industrial software, and intelligent automation systems from Pune, India.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="index.html">Overview</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Capabilities Detail</a></li>
+                    <li><a href="index.html#cases">Our Cases</a></li>
+                    <li><a href="nda-security.html">NDA &amp; Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="openContactModal()">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Key Services</h5>
+                <ul>
+                    <li><a href="services.html#mechanical">Mechanical Design &amp; SPM</a></li>
+                    <li><a href="services.html#drafting">Digital Modeling &amp; Detailing</a></li>
+                    <li><a href="services.html#software">Custom Industrial Software</a></li>
+                    <li><a href="services.html#ai">AI Automation &amp; Vision Systems</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Direct Reach</h5>
+                <ul>
+                    <li>
+                        <a href="tel:+919172411202">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            <span>+91 9172411202</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:hello@cadbeaver.com">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span>hello@cadbeaver.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/company/cadbeaver" target="_blank" rel="noopener noreferrer">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-copyright-bar">
+            <span>&copy; 2026 Cadbeaver. All rights reserved. &middot; Pune, India</span>
+            <span>
+                <a href="nda-security.html" style="color:inherit;text-decoration:none;">NDA &amp; Security</a> &middot;
+                <a href="privacy-policy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a> &middot;
+                <a href="terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+            </span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-dialog">
+            <button class="modal-close-btn" onclick="closeContactModal()">&times;</button>
+            <h3 class="modal-title">Get a Quote / Contact Details</h3>
+            <p class="modal-subtitle">Direct channels &amp; quick inquiry form for mechanical, software, or AI automation requirements.</p>
+            <div class="modal-direct-channels">
+                <a href="tel:+919172411202" class="channel-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Call: +91 9172411202</span>
+                </a>
+                <a href="https://wa.me/919172411202?text=Hello%20Cadbeaver,%20I%20want%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="channel-box">
+                    <svg width="16" height="16" fill="#25D366" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                    </svg>
+                    <span>WhatsApp Chat</span>
+                </a>
+            </div>
+            <form onsubmit="handleQuoteSubmit(event)">
+                <div class="form-group">
+                    <label>Name / Company</label>
+                    <input type="text" id="custName" placeholder="Your Name or Company" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email / Phone</label>
+                    <input type="text" id="custContact" placeholder="email@example.com or Phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Service Category</label>
+                    <select id="custService">
+                        <option value="01 — Engineering Design & Development">01 — Engineering Design & Development</option>
+                        <option value="02 — Digital Modeling & Technical Drafting">02 — Digital Modeling & Technical Drafting</option>
+                        <option value="03 — Engineering & Technical Services">03 — Engineering & Technical Services</option>
+                        <option value="04 — Manufacturing & Production Support">04 — Manufacturing & Production Support</option>
+                        <option value="05 — Material Handling & Industrial Equipment">05 — Material Handling & Industrial Equipment</option>
+                        <option value="06 — Custom Engineering Solutions">06 — Custom Engineering Solutions</option>
+                        <option value="07 — Custom Industrial Software & Dashboards">07 — Custom Industrial Software & Dashboards</option>
+                        <option value="08 — AI Automation & Intelligent Systems">08 — AI Automation & Intelligent Systems</option>
+                        <option value="09 — Full Turnkey Engineering (Mechanical + AI/Software)">09 — Full Turnkey Engineering (Mechanical + AI/Software)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Inquiry Message</label>
+                    <textarea id="custMsg" rows="3" placeholder="Briefly describe your requirements..." required></textarea>
+                </div>
+                <button type="submit" class="form-submit-btn">Send Inquiry directly to hello@cadbeaver.com</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="pages.js?v=1.0"></script>
+</body>
+
+</html>
