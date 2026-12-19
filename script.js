@@ -5,9 +5,10 @@
 
         const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
 
-        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        const isMobileDevice = window.innerWidth <= 968 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isMobileDevice, powerPreference: 'high-performance' });
         renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
 
         // High-end ambient & studio lighting
         const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
@@ -166,50 +167,26 @@
         let scrollY = 0;
         let targetScrollY = 0;
 
-        window.addEventListener('mousemove', (e) => {
-            if (window.scrollY > 450) {
-                mouseX = 0;
-                mouseY = 0;
-                return;
-            }
-            const rawX = (e.clientX / window.innerWidth) - 0.5;
-            const rawY = (e.clientY / window.innerHeight) - 0.5;
-            mouseX = Math.max(-0.6, Math.min(0.6, rawX));
-            mouseY = Math.max(-0.5, Math.min(0.5, rawY));
-        });
+        let isViewportCompact = window.innerWidth <= 968;
+        const canHoverTilt = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : !isMobileDevice;
 
-        const isMobileScreen = window.innerWidth <= 968 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+        if (canHoverTilt) {
+            window.addEventListener('mousemove', (e) => {
+                if (window.scrollY > 450) {
+                    mouseX = 0;
+                    mouseY = 0;
+                    return;
+                }
+                const rawX = (e.clientX / window.innerWidth) - 0.5;
+                const rawY = (e.clientY / window.innerHeight) - 0.5;
+                mouseX = Math.max(-0.55, Math.min(0.55, rawX));
+                mouseY = Math.max(-0.45, Math.min(0.45, rawY));
+            }, { passive: true });
+        }
 
-        window.addEventListener('touchmove', (e) => {
-            if (window.scrollY > 350) {
-                mouseX = 0;
-                mouseY = 0;
-                return;
-            }
-            if (e.touches && e.touches.length === 1) {
-                const rawX = (e.touches[0].clientX / window.innerWidth) - 0.5;
-                const rawY = (e.touches[0].clientY / window.innerHeight) - 0.5;
-                mouseX = Math.max(-0.25, Math.min(0.25, rawX));
-                mouseY = Math.max(-0.15, Math.min(0.15, rawY));
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchend', () => {
-            mouseX = 0;
-            mouseY = 0;
-        }, { passive: true });
-
-        let isScrolling = false;
-        let scrollTimer = null;
         window.addEventListener('scroll', () => {
-            isScrolling = true;
-            if (scrollTimer) clearTimeout(scrollTimer);
-            scrollTimer = setTimeout(() => {
-                isScrolling = false;
-            }, 90);
-
             targetScrollY = window.scrollY;
-            if (window.scrollY > 400) {
+            if (window.scrollY > 400 && (mouseX !== 0 || mouseY !== 0)) {
                 mouseX = 0;
                 mouseY = 0;
             }
@@ -229,9 +206,15 @@
             });
         });
 
-        window.addEventListener('resize', updateCameraDistance);
+        window.addEventListener('resize', () => {
+            isViewportCompact = window.innerWidth <= 968;
+            if ((isViewportCompact || !canHoverTilt) && cardsStage) {
+                cardsStage.style.transform = '';
+            }
+            updateCameraDistance();
+        });
 
-        // Video Playback Optimization - pause videos when off-screen to save mobile GPU/decoder
+        // Video Playback Optimization - start videos only near viewport and pause off-screen
         const allVideos = document.querySelectorAll('video');
         if ('IntersectionObserver' in window && allVideos.length > 0) {
             const vidObserver = new IntersectionObserver((entries) => {
@@ -242,34 +225,41 @@
                         entry.target.pause();
                     }
                 });
-            }, { threshold: 0.15 });
+            }, { threshold: 0.1, rootMargin: '180px 0px' });
             allVideos.forEach(v => vidObserver.observe(v));
         }
 
         let isHeroVisible = true;
         let heroAnimId = null;
-        function animate() {
+        let lastHeroTime = 0;
+        let hasActiveStageTilt = false;
+        const heroMinFrameMs = isMobileDevice ? 28 : 16;
+
+        function animate(now) {
             if (!isHeroVisible) return;
             heroAnimId = requestAnimationFrame(animate);
 
-            // Pause heavy WebGL calculation while actively scrolling so GPU focuses on smooth frame compositing
-            if (isScrolling) {
-                return;
-            }
+            const ts = typeof now === 'number' ? now : performance.now();
+            if (!lastHeroTime) lastHeroTime = ts;
+            const elapsed = ts - lastHeroTime;
+            if (elapsed < heroMinFrameMs) return;
+            const dt = Math.min(elapsed / 16.667, 2);
+            lastHeroTime = ts;
 
             // Smooth mouse & scroll inertia
-            targetX += (mouseX - targetX) * 0.055;
-            targetY += (mouseY - targetY) * 0.055;
-            scrollY += (targetScrollY - scrollY) * 0.07;
+            const lerp = Math.min(1, 0.055 * dt);
+            targetX += (mouseX - targetX) * lerp;
+            targetY += (mouseY - targetY) * lerp;
+            scrollY += (targetScrollY - scrollY) * Math.min(1, 0.07 * dt);
 
             // Slowly orbit cubes and rotate on their local axes
             for (let i = 0; i < orbitCubes.length; i++) {
                 const c = orbitCubes[i];
-                c.data.angle += c.data.speed;
+                c.data.angle += c.data.speed * dt;
                 c.mesh.position.x = Math.cos(c.data.angle) * c.data.rx;
                 c.mesh.position.y = Math.sin(c.data.angle) * c.data.ry;
-                c.mesh.rotation.x += 0.007;
-                c.mesh.rotation.y += 0.011;
+                c.mesh.rotation.x += 0.007 * dt;
+                c.mesh.rotation.y += 0.011 * dt;
             }
 
             // Sync 3D WebGL orbit tilt with mouse - strictly clamped so it never flattens out
@@ -278,14 +268,20 @@
             orbitGroup.rotation.z = -0.25 + orbitDeltaZ;
             orbitGroup.rotation.x = 0.52 + orbitDeltaX;
 
-            // Sync CSS 3D cards stage tilt smoothly with mouse - strictly clamped
-            // Pitch (rotateX) strictly capped between -5deg and +5deg, yaw (rotateY) between -7deg and +7deg
-            if (cardsStage) {
-                const rotX = Math.max(-5, Math.min(5, targetY * -7));
-                const rotY = Math.max(-7, Math.min(7, targetX * 9));
-                const isMobile = window.innerWidth <= 968;
-                const baseScale = isMobile ? 'scale(0.88) translateY(14px) ' : '';
-                cardsStage.style.transform = `perspective(1400px) ${baseScale}rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            // Sync CSS 3D cards stage tilt smoothly on desktop pointer only (never overwrite mobile scroll transform)
+            if (cardsStage && canHoverTilt && !isViewportCompact) {
+                const isMoving = Math.abs(targetX) > 0.0006 || Math.abs(targetY) > 0.0006;
+                if (isMoving || hasActiveStageTilt) {
+                    const rotX = Math.max(-5, Math.min(5, targetY * -7));
+                    const rotY = Math.max(-7, Math.min(7, targetX * 9));
+                    if (isMoving) {
+                        cardsStage.style.transform = `translate3d(0, 0, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+                        hasActiveStageTilt = true;
+                    } else {
+                        cardsStage.style.transform = 'translate3d(0, 0, 0)';
+                        hasActiveStageTilt = false;
+                    }
+                }
             }
 
             renderer.render(scene, camera);
@@ -298,6 +294,7 @@
             }
             if (next && !isHeroVisible) {
                 isHeroVisible = true;
+                lastHeroTime = 0;
                 heroAnimId = requestAnimationFrame(animate);
             } else if (!next) {
                 isHeroVisible = false;
@@ -305,7 +302,7 @@
             }
         }, { threshold: 0.02 });
         if (canvas) heroObserver.observe(canvas);
-        animate();
+        heroAnimId = requestAnimationFrame(animate);
 
         // 3. INTERACTIVE VIDEO SHOWCASE LOGIC (CUSTOM SOFTWARE & MECHANICAL DESIGN)
         const showcaseData = {
@@ -607,9 +604,11 @@
                     statCard.classList.remove('slide-out');
                     statCard.classList.add('slide-in-prep');
 
-                    void statCard.offsetWidth;
-
-                    statCard.classList.remove('slide-in-prep');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            statCard.classList.remove('slide-in-prep');
+                        });
+                    });
                 }, 320);
             }, 2800);
         }
@@ -634,7 +633,8 @@
 
             const ctx = canvas.getContext('2d');
             let width = 0, height = 0;
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const isCompactCanvas = window.innerWidth <= 968 || /Mobi|Android|iPhone/i.test(navigator.userAgent);
+            const dpr = isCompactCanvas ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
             // Single uniform Google Blue color for all particles
             const PARTICLE_BLUE = '#4D82F3'; // Vibrant Google Antigravity Blue
@@ -762,14 +762,22 @@
             });
 
             let time = 0;
-
             let isJellyVisible = true;
             let jellyAnimId = null;
-            function animate() {
+            let lastJellyTime = 0;
+            const jellyMinFrameMs = isCompactCanvas ? 30 : 18;
+
+            function animate(now) {
                 if (!isJellyVisible) return;
                 jellyAnimId = requestAnimationFrame(animate);
-                if (isScrolling) return;
-                time += 0.018;
+
+                const ts = typeof now === 'number' ? now : performance.now();
+                if (!lastJellyTime) lastJellyTime = ts;
+                const elapsed = ts - lastJellyTime;
+                if (elapsed < jellyMinFrameMs) return;
+                const dt = Math.min(elapsed / 16.667, 2);
+                lastJellyTime = ts;
+                time += 0.018 * dt;
 
                 ctx.clearRect(0, 0, width, height);
 
@@ -879,6 +887,7 @@
                 const next = entry.isIntersecting;
                 if (next && !isJellyVisible) {
                     isJellyVisible = true;
+                    lastJellyTime = 0;
                     jellyAnimId = requestAnimationFrame(animate);
                 } else if (!next) {
                     isJellyVisible = false;
@@ -886,7 +895,7 @@
                 }
             }, { threshold: 0.02 });
             jellyObserver.observe(canvas);
-            animate();
+            jellyAnimId = requestAnimationFrame(animate);
         }
 
         initAntigravityJellyCanvas();
