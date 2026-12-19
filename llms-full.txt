@@ -102,11 +102,11 @@ Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering cons
 
 ## 5. Official Website Pages & Direct Contact
 - **Website**: https://cadbeaver.com
-- **About & Leadership**: https://cadbeaver.com/about.html
-- **Detailed Capabilities**: https://cadbeaver.com/services.html
-- **NDA & IP Security**: https://cadbeaver.com/nda-security.html
-- **Privacy Policy**: https://cadbeaver.com/privacy-policy.html
-- **Terms of Service**: https://cadbeaver.com/terms.html
+- **About & Leadership**: https://cadbeaver.com/about
+- **Detailed Capabilities**: https://cadbeaver.com/services
+- **NDA & IP Security**: https://cadbeaver.com/nda-security
+- **Privacy Policy**: https://cadbeaver.com/privacy-policy
+- **Terms of Service**: https://cadbeaver.com/terms
 - **Founder**: Piyush Jitendra Dabhade
 - **Email**: hello@cadbeaver.com
 - **Phone / WhatsApp**: +91 9172411202

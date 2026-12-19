@@ -53,11 +53,11 @@ Cadbeaver (https://cadbeaver.com) is an engineering consultancy that bridges dig
 
 ## Leadership & Pages
 - **Founder**: Piyush Jitendra Dabhade
-- **About & Workflow**: https://cadbeaver.com/about.html
-- **Capabilities & Deliverables**: https://cadbeaver.com/services.html
-- **NDA & IP Security**: https://cadbeaver.com/nda-security.html
-- **Privacy Policy**: https://cadbeaver.com/privacy-policy.html
-- **Terms of Service**: https://cadbeaver.com/terms.html
+- **About & Workflow**: https://cadbeaver.com/about
+- **Capabilities & Deliverables**: https://cadbeaver.com/services
+- **NDA & IP Security**: https://cadbeaver.com/nda-security
+- **Privacy Policy**: https://cadbeaver.com/privacy-policy
+- **Terms of Service**: https://cadbeaver.com/terms
 - **Full Technical Specification & Case Studies**: https://cadbeaver.com/llms-full.txt
 
 ## Contact & Consultation
