@@ -7,7 +7,7 @@
 
         const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
         renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
         // High-end ambient & studio lighting
         const ambientLight = new THREE.AmbientLight(0xffffff, 1.8);
@@ -201,23 +201,33 @@
 
         let isScrolling = false;
         let scrollTimer = null;
-        if (isMobileScreen) {
-            window.addEventListener('scroll', () => {
-                isScrolling = true;
-                if (scrollTimer) clearTimeout(scrollTimer);
-                scrollTimer = setTimeout(() => {
-                    isScrolling = false;
-                }, 80);
-            }, { passive: true });
-        }
-
         window.addEventListener('scroll', () => {
+            isScrolling = true;
+            if (scrollTimer) clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(() => {
+                isScrolling = false;
+            }, 90);
+
             targetScrollY = window.scrollY;
             if (window.scrollY > 400) {
                 mouseX = 0;
                 mouseY = 0;
             }
         }, { passive: true });
+
+        // Smooth scroll only for explicit in-page anchor clicks (keeps wheel/touch scrolling native)
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.length > 1) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
 
         window.addEventListener('resize', updateCameraDistance);
 
@@ -242,8 +252,8 @@
             if (!isHeroVisible) return;
             heroAnimId = requestAnimationFrame(animate);
 
-            // While thumb is actively scrolling on mobile, pause WebGL scene calculation to dedicate 100% GPU to 120fps native kinetic scroll
-            if (isMobileScreen && isScrolling) {
+            // Pause heavy WebGL calculation while actively scrolling so GPU focuses on smooth frame compositing
+            if (isScrolling) {
                 return;
             }
 
@@ -283,6 +293,9 @@
 
         const heroObserver = new IntersectionObserver(([entry]) => {
             const next = entry.isIntersecting;
+            if (cardsStage) {
+                cardsStage.classList.toggle('hero-paused', !next);
+            }
             if (next && !isHeroVisible) {
                 isHeroVisible = true;
                 heroAnimId = requestAnimationFrame(animate);
@@ -559,25 +572,10 @@
             closeContactModal();
         }
 
-        // 5. SMOOTH SCROLL REVEAL FOR CARDS & SECTIONS (GPU ACCELERATED)
-        const revealElements = document.querySelectorAll('.case-showcase-card, .service-card, .section-header, .contact-banner');
-        revealElements.forEach((el, index) => {
-            el.classList.add('scroll-3d-reveal');
-            el.style.transitionDelay = `${(index % 3) * 0.08}s`;
+        // 5. INSTANT PAINT VISIBILITY FOR CARDS & SECTIONS (ZERO SCROLL BLANK FLASH)
+        document.querySelectorAll('.case-showcase-card, .service-card, .section-header, .contact-banner').forEach((el) => {
+            el.classList.add('is-visible');
         });
-
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                }
-            });
-        }, {
-            threshold: 0.08,
-            rootMargin: '0px 0px -10px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
 
         // 6. LIQUID MAGNETIC AUTO-SLIDER FOR STAT CARD (98.4% -> 100% -> DFM)
         const statSlides = [
@@ -636,7 +634,7 @@
 
             const ctx = canvas.getContext('2d');
             let width = 0, height = 0;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
             // Single uniform Google Blue color for all particles
             const PARTICLE_BLUE = '#4D82F3'; // Vibrant Google Antigravity Blue
@@ -770,7 +768,7 @@
             function animate() {
                 if (!isJellyVisible) return;
                 jellyAnimId = requestAnimationFrame(animate);
-                if (isMobileScreen && isScrolling) return;
+                if (isScrolling) return;
                 time += 0.018;
 
                 ctx.clearRect(0, 0, width, height);
@@ -859,11 +857,6 @@
                     ctx.strokeStyle = PARTICLE_BLUE;
                     ctx.fillStyle = PARTICLE_BLUE;
                     ctx.globalAlpha = Math.min(1.0, 0.85 + ringInfluence * 0.15);
-
-                    if (ringInfluence > 0.25) {
-                        ctx.shadowColor = PARTICLE_BLUE;
-                        ctx.shadowBlur = 5 * ringInfluence;
-                    }
 
                     if (curLen < 0.35) {
                         // Softly contracts into a pure round micro-circle dot
@@ -1899,12 +1892,12 @@
                 eyebrow: '01 / DESIGN & DEVELOPMENT',
                 headerTag: 'Mechanical & Industrial Machine Engineering',
                 heroImg: 'showcase/mech-design.jpg',
-                heroHook: 'From Initial Concept to Factory-Ready Machines With Zero Rework',
+                heroHook: 'From Initial Concept to Factory-Ready Mechanical Systems',
                 heroPitch: 'We turn operational bottlenecks into rigid, service-friendly mechanical machines and mechanisms built directly around real workshop tolerances.',
-                chips: ['ISO 2768-m Standard', '100% Client IP', 'Mutual NDA'],
+                chips: ['ISO 2768-m Standard', 'Client IP Ownership', 'Mutual NDA'],
                 glassThumb: 'showcase/modeling-gdt.jpg',
-                glassLabel: 'MANUFACTURING YIELD',
-                glassValue: '98.4% First-Pass Assembly',
+                glassLabel: 'PRODUCTION FOCUS',
+                glassValue: 'Workshop-Ready Assemblies',
                 splitEyebrow: 'OUR MECHANICAL APPROACH',
                 splitTitle: 'Built for Real Shop Floors, <span class="muted-span">Not Just Screen Renders</span>',
                 splitDesc: 'Every linkage, frame, fastener clearance, and drive train is engineered for rapid assembly, raw-stock economy, and multi-shift durability.',
@@ -1923,11 +1916,6 @@
                     { tag: 'Full Package', title: 'Product Development', desc: 'DFM-engineered enclosures, sub-assemblies, and serviceable access layouts.', img: 'showcase/modeling-gdt.jpg' },
                     { tag: 'Upgrade', title: 'Design Optimization', desc: 'Weight trimming, part-count reduction, and bottleneck elimination.', img: 'showcase/cnc-machining.jpg' }
                 ],
-                metrics: [
-                    { copy: 'Verified manufacturing readiness across welded, laser-cut, and machined assemblies with clear shop tolerances.', num: '98.4%', lbl: 'First-Pass DFM Yield' },
-                    { copy: 'Precision radial and linear concentricity targets maintained across critical bearing housings and shafts.', num: '±0.012mm', lbl: 'Runout Repeatability' },
-                    { copy: 'Complete non-disclosure protection with full commercial ownership handed directly to your organization.', num: '100%', lbl: 'Client IP Ownership' }
-                ],
                 delivTitle: 'What You Receive in Handoff',
                 deliverables: [
                     'Complete parametric 3D assembly & serviceable sub-assembly tree',
@@ -1939,7 +1927,7 @@
                 delivImg: 'showcase/cnc-machining.jpg',
                 delivBadge: 'TURNKEY ENGINEERING',
                 delivVisualTitle: 'Ready for Immediate Workshop Cutting',
-                delivVisualSub: 'Clear tolerances, zero guesswork for your machinists, welders, and assembly technicians.',
+                delivVisualSub: 'Clear tolerances and practical fit-ups for machinists, welders, and assembly technicians.',
                 ctaTitle: 'Need a production-ready mechanical machine built right the first time?',
                 ctaSub: 'Send your cycle target or concept sketch under mutual NDA and get a clear timeline.',
                 serviceOption: '01 — Engineering Design & Development'
@@ -1948,14 +1936,14 @@
                 eyebrow: '02 / MODELING & DETAILING',
                 headerTag: '3D Assemblies, 2D GD&T & Reverse Engineering',
                 heroImg: 'showcase/modeling-gdt.jpg',
-                heroHook: 'Crystal-Clear 3D Assemblies & Zero-Ambiguity Fabrication Prints',
-                heroPitch: 'Transform rough ideas, worn legacy samples, or fragmented 2D sheets into clean parametric 3D digital models and production-certified drawings.',
-                chips: ['ASME Y14.5 GD&T', 'STEP / IGES / DXF', 'Zero Ambiguity'],
+                heroHook: 'Crystal-Clear 3D Assemblies & Clean Fabrication Prints',
+                heroPitch: 'Transform rough ideas, worn legacy samples, or fragmented 2D sheets into clean parametric 3D digital models and production-ready drawings.',
+                chips: ['ASME Y14.5 GD&T', 'STEP / IGES / DXF', 'Production Blueprints'],
                 glassThumb: 'showcase/mech-design.jpg',
                 glassLabel: 'DRAWING STANDARD',
                 glassValue: 'ISO 2768-m & ASME Y14.5',
                 splitEyebrow: 'DIGITAL ACCURACY',
-                splitTitle: 'Every Weld, Hole & Fit Defined <span class="muted-span">Down to the Micron</span>',
+                splitTitle: 'Every Weld, Hole & Fit Defined <span class="muted-span">Clearly on Print</span>',
                 splitDesc: 'Eliminate shop-floor phone calls asking for missing dimensions. Every fabrication sheet contains explicit datums, fits, and surface finish marks.',
                 card1Img: 'showcase/mech-design.jpg',
                 card1Pill: 'Assemblies',
@@ -1972,11 +1960,6 @@
                     { tag: 'Legacy Recovery', title: 'Reverse Engineering', desc: 'Reconstruct worn components into improved, CNC-machinable geometry.', img: 'showcase/fea-calc.jpg' },
                     { tag: 'Interoperability', title: 'Format Conversion', desc: 'Clean migration into STEP, IGES, DXF, DWG, and fabrication packs.', img: 'showcase/cnc-machining.jpg' }
                 ],
-                metrics: [
-                    { copy: 'Every critical bore, shaft journal, and mating flange documented under international geometric tolerancing.', num: '±0.008mm', lbl: 'Gauge & Fit Precision' },
-                    { copy: 'Interference & collision validation completed digitally before releasing fabrication sheets to vendors.', num: '0 Errors', lbl: 'Assembly Clashes' },
-                    { copy: 'Universal file readiness ensuring smooth opening across every vendor machine shop and cutter.', num: '100%', lbl: 'Neutral Format Cleanliness' }
-                ],
                 delivTitle: 'Documentation Deliverables',
                 deliverables: [
                     'Universal 3D assembly & individual part packages (STEP, IGES)',
@@ -1987,7 +1970,7 @@
                 tags: ['3D STEP / IGES', 'ISO & ASME GD&T', 'Exploded Views', 'Master BOM', 'Reverse Engineering'],
                 delivImg: 'showcase/dfm-laser.jpg',
                 delivBadge: 'PRODUCTION BLUEPRINTS',
-                delivVisualTitle: 'Zero Vendor Confusion',
+                delivVisualTitle: 'Clear Vendor Shop Instructions',
                 delivVisualSub: 'Every sheet metal bend, weld leg, and machined tolerance clearly specified for immediate shop release.',
                 ctaTitle: 'Need legacy drawings modernized or assemblies detailed for fabrication?',
                 ctaSub: 'Send sample photos, old blueprints, or 3D references for fast turnkey detailing.',
@@ -1998,14 +1981,14 @@
                 headerTag: 'Shaft, Torque, Bearing & Structural Verification',
                 heroImg: 'showcase/fea-calc.jpg',
                 heroHook: 'Prove Every Shaft, Bearing & Frame Mathematically Before Cutting Metal',
-                heroPitch: 'Stop over-sizing heavy steel blindly or suffering premature shaft shearing. We validate dynamic loads, gearbox sizing, and bearing life numerically.',
-                chips: ['Bearing L10h Life', 'Torsional Safety', 'Zero Field Failure'],
+                heroPitch: 'Stop over-sizing heavy steel blindly or suffering premature shaft wear. We validate dynamic loads, gearbox sizing, and bearing life numerically.',
+                chips: ['Bearing L10h Life', 'Torsional Safety', 'Structural Validation'],
                 glassThumb: 'showcase/mech-design.jpg',
-                glassLabel: 'FATIGUE CONFIDENCE',
-                glassValue: 'Von Mises Verified Margins',
+                glassLabel: 'ENGINEERING VALIDATION',
+                glassValue: 'Load & Torque Verified',
                 splitEyebrow: 'ANALYTICAL VALIDATION',
                 splitTitle: 'Heavy-Duty Reliability Backed by <span class="muted-span">Exact Mechanics Math</span>',
-                splitDesc: 'We calculate real shock-service factors, peak starting torque, deflection spans, and thermal rise so your equipment runs multi-shift without failure.',
+                splitDesc: 'We calculate real shock-service factors, peak starting torque, deflection spans, and thermal rise so your equipment runs reliably across shifts.',
                 card1Img: 'showcase/fea-calc.jpg',
                 card1Pill: 'Power Train',
                 card1Title: 'Shaft & Drive Sizing',
@@ -2021,11 +2004,6 @@
                     { tag: 'Motion Drive', title: 'Power Transmission', desc: 'Belt tension, chain pitch, coupling service factor, and pulley sizing.', img: 'showcase/conveyor-spm.jpg' },
                     { tag: 'Rigidity', title: 'Load & Deflection', desc: 'Structural frame stiffness, modal natural frequency, and buckling checks.', img: 'showcase/modeling-gdt.jpg' }
                 ],
-                metrics: [
-                    { copy: 'Shoulder stress reduction achieved on high-torque turbine and drive shafts via elliptic relief profiling.', num: '-55%', lbl: 'Notch Stress Peak' },
-                    { copy: 'Continuous bearing operating fatigue calculation life verified for demanding multi-shift operation.', num: '45k+ hrs', lbl: 'Bearing L10h Standard' },
-                    { copy: 'Span bending deflection kept strictly within high-speed alignment limits under peak shock load.', num: '< L/1000', lbl: 'Span Deflection Limit' }
-                ],
                 delivTitle: 'Validation & Calculation Pack',
                 deliverables: [
                     'Complete Torque, Bending Moment & Safety Factor Calculation Report',
@@ -2036,7 +2014,7 @@
                 tags: ['Torque Sizing', 'Bearing L10h', 'Gearbox Match', 'Stress Relief', 'Load Analysis'],
                 delivImg: 'showcase/fea-calc.jpg',
                 delivBadge: 'ANALYTICAL RIGOR',
-                delivVisualTitle: 'Zero Guesswork Sizing',
+                delivVisualTitle: 'Calculated Component Sizing',
                 delivVisualSub: 'Save steel cost where parts are overbuilt, and reinforce exact high-stress fillet zones.',
                 ctaTitle: 'Dealing with shaft breakage, bearing heating, or drive sizing?',
                 ctaSub: 'Send your operating RPM, load, and failure history for rapid engineering validation.',
@@ -2047,13 +2025,13 @@
                 headerTag: 'Design for Manufacturing (DFM) & Workshop Support',
                 heroImg: 'showcase/dfm-laser.jpg',
                 heroHook: 'Eliminate Workshop Delays — Designs Tuned for Laser, Bend & CNC',
-                heroPitch: 'A great 3D concept still fails if welders struggle or bends collide. We optimize part geometry for fast cutting, clean bending, and zero-rework assembly.',
-                chips: ['98.4% DFM Efficiency', 'Bend Deduction Verified', 'BOM Cost Ready'],
+                heroPitch: 'A great 3D concept still struggles if welders hit access issues or bends collide. We optimize geometry for fast cutting, clean bending, and smooth assembly.',
+                chips: ['Workshop Aligned', 'Bend Deduction Checked', 'BOM Cost Ready'],
                 glassThumb: 'showcase/cnc-machining.jpg',
                 glassLabel: 'SHOP-FLOOR IMPACT',
-                glassValue: 'Zero Rework Assembly Flow',
+                glassValue: 'Laser, Bend & CNC Ready',
                 splitEyebrow: 'MANUFACTURING ALIGNMENT',
-                splitTitle: 'Cut Fabrication Cost <span class="muted-span">While Doubling Assembly Speed</span>',
+                splitTitle: 'Reduce Fabrication Waste <span class="muted-span">While Speeding Assembly</span>',
                 splitDesc: 'From standard gauge sheet thicknesses and punch-die bend radii to single-setup machining fixtures, every part respects actual shop machines.',
                 card1Img: 'showcase/dfm-laser.jpg',
                 card1Pill: 'Sheet Metal',
@@ -2062,29 +2040,24 @@
                 card2Img: 'showcase/cnc-machining.jpg',
                 card2Pill: 'Machining',
                 card2Title: 'Machinability Review',
-                card2Sub: 'Tool-radius friendly pockets eliminating expensive EDM setups',
+                card2Sub: 'Tool-radius friendly pockets avoiding expensive EDM setups',
                 scopeHeadline: 'Bridge the Gap Between Design Desk <span>and Factory Shop Floor</span>',
                 scopes: [
-                    { tag: 'Cost Trim', title: 'DFM & DFA Audit', desc: 'Consolidate welded parts, standardize fasteners, and slash machining setup time.', img: 'showcase/dfm-laser.jpg' },
+                    { tag: 'Cost Trim', title: 'DFM & DFA Audit', desc: 'Consolidate welded parts, standardize fasteners, and trim setup steps.', img: 'showcase/dfm-laser.jpg' },
                     { tag: 'Sheet Metal', title: 'Laser Cut DXF Packs', desc: 'Press-brake verified unfold blanks with accurate bend lines & relief notches.', img: 'showcase/modeling-gdt.jpg' },
                     { tag: 'Procurement', title: 'BOM & Weld Prints', desc: 'Clean cut-lengths, plate weight estimates, and sequenced weldment instructions.', img: 'showcase/mech-design.jpg' },
                     { tag: 'Fixtures', title: 'Machining & Tooling', desc: 'Pocket corner radii, clamp clearances, and datum consistency for rapid VMC setups.', img: 'showcase/cnc-machining.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Verified first-pass production yield across fabricated frames, sheet enclosures, and machined blocks.', num: '98.4%', lbl: 'Manufacturing Efficiency' },
-                    { copy: 'Direct shop-ready bend calculations & tool clearances preventing workshop scrap and rework.', num: '0.0%', lbl: 'Drafting-Induced Scrap' },
-                    { copy: 'Reduction in part machining & welding setup complexity via smart DFA modularization.', num: '-30%', lbl: 'Avg. Fabrication Time' }
                 ],
                 delivTitle: 'Manufacturing Package',
                 deliverables: [
                     'Nested-ready 1:1 Laser Cutting DXF flat patterns & bending chart PDFs',
                     'Welded assembly sub-prints with exact cut-list schedules',
-                    'Reviewed DFM optimization log highlighting cost & lead-time savings',
+                    'Reviewed DFM optimization log highlighting cost & lead-time improvements',
                     'Structured Purchase BOM separating Laser, CNC, and Bought-Out hardware'
                 ],
                 tags: ['DFM / DFA Audit', '1:1 Laser DXF', 'Bend Allowances', 'Weldment Prints', 'BOM Cut-List'],
                 delivImg: 'showcase/dfm-laser.jpg',
-                delivBadge: 'PRODUCTION VERIFIED',
+                delivBadge: 'PRODUCTION READY',
                 delivVisualTitle: 'Built for Lasers, Press Brakes & VMCs',
                 delivVisualSub: 'Clean tab-and-slot weld positioning so frames lock square without complex jigs.',
                 ctaTitle: 'Sending designs to laser cutters or job shops soon?',
@@ -2095,34 +2068,29 @@
                 eyebrow: '05 / BULK HANDLING',
                 headerTag: 'Screw Conveyors, Belt Systems & Industrial Feeders',
                 heroImg: 'showcase/conveyor-spm.jpg',
-                heroHook: 'Continuous Bulk Flow With Zero Trough Jamming & Lower Motor Draw',
-                heroPitch: 'Engineered screw conveyors, belt lines, rotary air locks, and hopper feeders designed around bulk density, particle abrasiveness, and peak TPH.',
-                chips: ['Progressive Pitch', '450 BHN Wear Spec', 'Anti-Choke Inlet'],
+                heroHook: 'Smooth Bulk Material Transfer Designed Against Trough Jamming',
+                heroPitch: 'Engineered screw conveyors, belt lines, rotary air locks, and hopper feeders sized around bulk density, particle behavior, and target flow rate.',
+                chips: ['Progressive Pitch', 'Abrasion Resistant', 'Anti-Choke Inlet'],
                 glassThumb: 'showcase/fea-calc.jpg',
-                glassLabel: 'PROVEN BENCHMARK',
-                glassValue: '+38% Throughput | -37% Power',
+                glassLabel: 'BULK TRANSFER FOCUS',
+                glassValue: 'Smooth Volumetric Feed',
                 splitEyebrow: 'BULK MATERIAL SYSTEMS',
                 splitTitle: 'Heavy-Duty Transfer Lines <span class="muted-span">Without Inlet Bridging</span>',
-                splitDesc: 'Standard uniform conveyors choke inlets and trip motors. Our graduated progressive-pitch flighting and torsional pipe sizing deliver smooth volumetric flow.',
+                splitDesc: 'Standard uniform screws choke inlets and overload drives. Progressive-pitch flighting and careful shaft deflection sizing keep material flowing smoothly.',
                 card1Img: 'showcase/conveyor-spm.jpg',
                 card1Pill: 'Screw & Belt',
                 card1Title: 'Progressive Flighting',
                 card1Sub: 'Smooth mass draw-down from hopper throats without compaction',
                 card2Img: 'showcase/fea-calc.jpg',
                 card2Pill: 'Drive Sizing',
-                card2Title: 'Torsion & Hanger Life',
-                card2Sub: 'Schedule-80 shaft deflection sizing & abrasion cladding specs',
-                scopeHeadline: 'Bulk Handling Equipment <span>Engineered for Abrasive Industrial Cycles</span>',
+                card2Title: 'Torsion & Hanger Spec',
+                card2Sub: 'Proper pipe deflection sizing & abrasion wear cladding specs',
+                scopeHeadline: 'Bulk Handling Equipment <span>Engineered for Industrial Cycles</span>',
                 scopes: [
-                    { tag: 'Bulk Solids', title: 'Screw Conveyors', desc: 'Trough & pipe screw conveyors with progressive pitch and anti-wear flight specs.', img: 'showcase/conveyor-spm.jpg' },
+                    { tag: 'Bulk Solids', title: 'Screw Conveyors', desc: 'Trough & pipe screw conveyors with progressive pitch and wear flight specs.', img: 'showcase/conveyor-spm.jpg' },
                     { tag: 'Unit Transfer', title: 'Belt Conveyors', desc: 'Flat, troughed, incline, and cleated belt frames with pulley & take-up sizing.', img: 'showcase/mech-design.jpg' },
                     { tag: 'Metering', title: 'Feeders & Air Locks', desc: 'Rotary air lock valves, pusher feeders, and variable-rate screw metering units.', img: 'showcase/modeling-gdt.jpg' },
                     { tag: 'Plant Layout', title: 'Hoppers & Chutes', desc: 'Anti-bridging valley angles, dust-tight transition chutes, and wear liner layouts.', img: 'showcase/dfm-laser.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Higher mass throughput achieved via progressive pitch throat geometry vs uniform standard screws.', num: '+38%', lbl: 'Bulk Flow Rate' },
-                    { copy: 'Reduction in continuous drive amperage & motor thermal stress on abrasive heavy solids.', num: '-37%', lbl: 'Motor Power Draw' },
-                    { copy: 'Extended flight edge operating lifespan using 450 BHN abrasion-resistant metallurgy.', num: '3.6x', lbl: 'Wear Lifespan' }
                 ],
                 delivTitle: 'Conveyor Engineering Pack',
                 deliverables: [
@@ -2134,8 +2102,8 @@
                 tags: ['Screw Conveyors', 'Belt Systems', 'Rotary Air Lock', 'Helix Blanks', 'TPH Drive Math'],
                 delivImg: 'showcase/conveyor-spm.jpg',
                 delivBadge: 'HEAVY BULK HANDLING',
-                delivVisualTitle: 'Smooth Flow. Zero Jamming.',
-                delivVisualSub: 'From cement and fly-ash to food grain and pharma powders — engineered for reliable shift output.',
+                delivVisualTitle: 'Consistent Bulk Flow Engineering',
+                delivVisualSub: 'From cement and fly-ash to food grain and pharma powders — sized for reliable operation.',
                 ctaTitle: 'Need a custom screw conveyor, feeder, or belt transfer line engineered?',
                 ctaSub: 'Share material density, TPH target, and span length for full mechanical design.',
                 serviceOption: '05 — Material Handling & Industrial Equipment'
@@ -2146,10 +2114,10 @@
                 heroImg: 'showcase/conveyor-spm.jpg',
                 heroHook: 'Automate Manual Bottlenecks With Purpose-Built SPM Stations',
                 heroPitch: 'Tailor-made multi-axis pick-and-place gantries, pneumatic assembly nests, and factory machine retrofits built precisely around your floor cycle targets.',
-                chips: ['±0.015mm Repeatability', 'Pneumatic & Servo', 'Cycle Time Cut'],
+                chips: ['Pneumatic & Servo', 'Custom Fixtures', 'Plant Retrofits'],
                 glassThumb: 'showcase/mech-design.jpg',
-                glassLabel: 'THROUGHPUT BOOST',
-                glassValue: '1,200+ Parts/hr Target',
+                glassLabel: 'AUTOMATION DESIGN',
+                glassValue: 'Cycle-Time Engineered',
                 splitEyebrow: 'SPECIAL PURPOSE MACHINES',
                 splitTitle: 'Turn Multi-Operator Stations into <span class="muted-span">Compact Automated Precision</span>',
                 splitDesc: 'When off-the-shelf equipment fails to fit your unique part geometry or tact time, we engineer custom SPM machines from bare kinematics up.',
@@ -2164,14 +2132,9 @@
                 scopeHeadline: 'Custom Factory Machines <span>Targeted Directly at Cycle Bottlenecks</span>',
                 scopes: [
                     { tag: 'Workstations', title: 'Automated SPMs', desc: 'Turnkey assembly, pressing, dispensing, and testing machines engineered to tact.', img: 'showcase/conveyor-spm.jpg' },
-                    { tag: 'Workholding', title: 'Pneumatic Fixtures', desc: 'Sub-second clamping tooling nests with proximity poke-yoke interlocks.', img: 'showcase/cnc-machining.jpg' },
+                    { tag: 'Workholding', title: 'Pneumatic Fixtures', desc: 'Fast clamping tooling nests with proximity poke-yoke interlocks.', img: 'showcase/cnc-machining.jpg' },
                     { tag: 'Modernize', title: 'Equipment Retrofits', desc: 'Upgrade aging manual machinery with servo indexing and safety guarding.', img: 'showcase/mech-design.jpg' },
                     { tag: 'Line Fit', title: 'Transfer & Indexing', desc: 'Rotary tables, escapement mechanisms, and bowl-feeder track integrations.', img: 'showcase/modeling-gdt.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Faster part cycle times achieved by replacing sequential manual loading with synchronized nests.', num: '-71%', lbl: 'Cycle Time Reduction' },
-                    { copy: 'Linear gantry positioning repeatability across multi-axis ballscrew & linear guide assemblies.', num: '±0.015mm', lbl: 'Axis Repeatability' },
-                    { copy: 'Rigid stress-relieved tubular base frame avoiding structural resonance at full speed.', num: '> 68 Hz', lbl: 'First Modal Frequency' }
                 ],
                 delivTitle: 'Turnkey SPM Package',
                 deliverables: [
@@ -2191,17 +2154,17 @@
             },
             'custom-software': {
                 eyebrow: '07 / CUSTOM SOFTWARE',
-                headerTag: 'AutoDraw, AutoCosting & Live Plant Telemetry Systems',
+                headerTag: 'AutoDraw, AutoCosting & Plant Telemetry Systems',
                 heroImg: 'showcase/custom-software.jpg',
-                heroHook: 'Turn Hours of Repetitive Engineering Calculation & Drawing into Clicks',
-                heroPitch: 'Bespoke engineering utilities—including AutoDraw automation, AutoCosting estimators, conveyor calculators, and sub-10ms live machine telemetry dashboards.',
-                chips: ['AutoDraw Tools', 'AutoCosting Engine', '< 8ms Telemetry'],
+                heroHook: 'Turn Repetitive Engineering Calculations & Drawing Tasks into Clicks',
+                heroPitch: 'Bespoke engineering utilities—including AutoDraw automation, AutoCosting estimators, conveyor calculators, and live machine telemetry dashboards.',
+                chips: ['AutoDraw Tools', 'AutoCosting Engine', 'Plant Dashboards'],
                 glassThumb: 'showcase/ai-vision.jpg',
-                glassLabel: 'WORKFLOW SPEED',
-                glassValue: 'Instant Quote & Print Automation',
+                glassLabel: 'WORKFLOW SOFTWARE',
+                glassValue: 'Quote & Print Automation',
                 splitEyebrow: 'ENGINEERING SOFTWARE SUITE',
                 splitTitle: 'Purpose-Built Digital Tools <span class="muted-span">Tailored to Your Exact Rules</span>',
-                splitDesc: 'Generic spreadsheets break and slow down quoting. We build sleek, reliable software utilities encoding your exact engineering formulas and shop rules.',
+                splitDesc: 'Generic spreadsheets break and slow down quoting. We build clean, reliable software utilities encoding your exact engineering formulas and shop rules.',
                 card1Img: 'showcase/custom-software.jpg',
                 card1Pill: 'Automation',
                 card1Title: 'AutoDraw & Calculators',
@@ -2209,18 +2172,13 @@
                 card2Img: 'showcase/ai-vision.jpg',
                 card2Pill: 'Plant Data',
                 card2Title: 'Live Telemetry Core',
-                card2Sub: 'Sub-10ms PLC & sensor dashboards tracking live shift OEE',
+                card2Sub: 'PLC & sensor dashboards tracking live machine cycle status',
                 scopeHeadline: 'Custom Software Engines <span>Built Around Industrial Teams</span>',
                 scopes: [
                     { tag: 'Design Speed', title: 'AutoDraw Utilities', desc: 'Automate repetitive standard component sizing, templates, and shop documentation.', img: 'showcase/custom-software.jpg' },
-                    { tag: 'Instant Sales', title: 'AutoCosting Software', desc: 'Turn customer inputs into accurate material weight, laser & machining quotes fast.', img: 'showcase/dfm-laser.jpg' },
+                    { tag: 'Instant Sales', title: 'AutoCosting Software', desc: 'Turn customer inputs into structured material weight, laser & machining quotes fast.', img: 'showcase/dfm-laser.jpg' },
                     { tag: 'Conveyor Math', title: 'Design Data Tools', desc: 'Proprietary conveyor TPH, shaft power, and structural lookup web apps.', img: 'showcase/conveyor-spm.jpg' },
                     { tag: 'Shopfloor', title: 'Telemetry Dashboards', desc: 'Live cycle counters, thermal alerts, and custom ERP/CRM operational workflows.', img: 'showcase/ai-vision.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Ultra-low pipeline response latency across distributed PLC signals and sensor dashboards.', num: '< 8 ms', lbl: 'Telemetry Latency' },
-                    { copy: 'Average OEE productivity lift through real-time downtime visibility and automated reporting.', num: '+28%', lbl: 'Operational OEE Gain' },
-                    { copy: 'Zero manual handwritten shift logs — clean searchable historical telemetry and instant alerts.', num: '100%', lbl: 'Cycle Visibility' }
                 ],
                 delivTitle: 'Software Deliverables',
                 deliverables: [
@@ -2233,24 +2191,24 @@
                 delivImg: 'showcase/custom-software.jpg',
                 delivBadge: 'DIGITAL ACCELERATION',
                 delivVisualTitle: 'Your Engineering Rules, Automated',
-                delivVisualSub: 'Quote faster, eliminate human spreadsheet errors, and monitor machines live from anywhere.',
+                delivVisualSub: 'Quote faster, cut spreadsheet mistakes, and monitor machines live from anywhere.',
                 ctaTitle: 'Still preparing machine quotes or calculations manually in Excel?',
-                ctaSub: 'Tell us your manual engineering workflow and see how a custom tool cuts it to seconds.',
+                ctaSub: 'Tell us your manual engineering workflow and see how a custom tool speeds it up.',
                 serviceOption: '07 — Custom Industrial Software & Dashboards'
             },
             'ai-automation': {
                 eyebrow: '08 / AI AUTOMATION',
                 headerTag: 'Optical Quality Inspection & Autonomous Plant Logic',
                 heroImg: 'showcase/ai-vision.jpg',
-                heroHook: 'Catch 0.02mm Defects at 120 Parts/Min With Zero Human Eye Fatigue',
-                heroPitch: 'Telecentric neural edge vision scanners, algorithmic pass/fail sorting logic, and predictive anomaly alerts protecting zero-defect customer dispatch.',
-                chips: ['99.85% Accuracy', '12ms Edge Inference', '0.02mm Micro Catch'],
+                heroHook: 'Automated Optical Defect Screening & Smart Workflow Agents',
+                heroPitch: 'Telecentric edge vision scanners, algorithmic pass/fail sorting logic, and predictive anomaly alerts supporting consistent batch quality.',
+                chips: ['Optical Screening', 'Edge Inference', 'Automated Logging'],
                 glassThumb: 'showcase/custom-software.jpg',
-                glassLabel: 'INSPECTION RATE',
-                glassValue: '120 Parts / min Continuous',
+                glassLabel: 'VISION & AI',
+                glassValue: 'Continuous Automated Screening',
                 splitEyebrow: 'INTELLIGENT QUALITY SYSTEMS',
                 splitTitle: 'Autonomous Inspection <span class="muted-span">&amp; Smart Plant Decisions</span>',
-                splitDesc: 'Human inspectors miss hairline cracks after hours of repetition. Our optical AI systems inspect every single part uniformly 24/7 with full image logging.',
+                splitDesc: 'Manual eye inspection slows down with fatigue. Optical AI systems check parts consistently across shifts with clean audit image logging.',
                 card1Img: 'showcase/ai-vision.jpg',
                 card1Pill: 'Computer Vision',
                 card1Title: 'Optical Defect Catch',
@@ -2258,18 +2216,13 @@
                 card2Img: 'showcase/custom-software.jpg',
                 card2Pill: 'Predictive AI',
                 card2Title: 'Workflow & Anomaly AI',
-                card2Sub: 'Predicts tool wear and automates reject ejectors in 12ms',
+                card2Sub: 'Tracks cycle drift and triggers automated reject sorting',
                 scopeHeadline: 'AI Automation <span>Engineered for Factory Speed & Precision</span>',
                 scopes: [
-                    { tag: 'Edge Optics', title: 'Vision Inspection', desc: 'Sub-millimeter camera & lens inspection rigs detecting surface & dimensional flaws.', img: 'showcase/ai-vision.jpg' },
-                    { tag: 'Real-Time', title: 'Autonomous Sorting', desc: 'Synchronized PLC/pneumatic reject triggers acting in 12 milliseconds.', img: 'showcase/conveyor-spm.jpg' },
-                    { tag: 'Zero Downtime', title: 'Anomaly Detection', desc: 'Early detection of spindle vibration drift, thermal spikes & cycle slowdown.', img: 'showcase/fea-calc.jpg' },
+                    { tag: 'Edge Optics', title: 'Vision Inspection', desc: 'Optical camera & lens inspection rigs detecting surface & dimensional flaws.', img: 'showcase/ai-vision.jpg' },
+                    { tag: 'Real-Time', title: 'Autonomous Sorting', desc: 'Synchronized PLC/pneumatic reject triggers for continuous conveyor lines.', img: 'showcase/conveyor-spm.jpg' },
+                    { tag: 'Predictive', title: 'Anomaly Detection', desc: 'Early detection of spindle vibration drift, thermal spikes & cycle slowdown.', img: 'showcase/fea-calc.jpg' },
                     { tag: 'Operations', title: 'Smart AI Agents', desc: 'Automated production shift digests, defect audit trails, and escalation triggers.', img: 'showcase/custom-software.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Verified optical defect detection accuracy across threads, machined faces, and stamped parts.', num: '99.85%', lbl: 'Capture Accuracy' },
-                    { copy: 'Faster part verification speed compared to manual visual inspection tables.', num: '8x', lbl: 'Inspection Speed' },
-                    { copy: 'Sub-pixel dimensional verification accuracy checking critical diameters live on-line.', num: '±0.008mm', lbl: 'Contour Precision' }
                 ],
                 delivTitle: 'AI System Package',
                 deliverables: [
@@ -2278,28 +2231,28 @@
                     'Pass/Fail Traceability Dashboard with Timestamped Image Archive',
                     'Automated Telegram, Email & Shop Alert Escalation Integrations'
                 ],
-                tags: ['Vision Inspection', '0.02mm Defect Catch', 'Edge Inference', 'Predictive AI', 'Traceability'],
+                tags: ['Vision Inspection', 'Defect Screening', 'Edge Inference', 'Predictive AI', 'Traceability'],
                 delivImg: 'showcase/ai-vision.jpg',
                 delivBadge: 'AUTONOMOUS QUALITY',
-                delivVisualTitle: '100% Inspection, Zero Line Stoppage',
-                delivVisualSub: 'Eliminate customer quality disputes with audited optical checks on every outgoing batch.',
+                delivVisualTitle: 'Consistent Batch Screening Without Line Stoppage',
+                delivVisualSub: 'Keep clean visual audit records across outgoing batches with minimal operator strain.',
                 ctaTitle: 'Want automated quality inspection or AI workflow agents on your floor?',
-                ctaSub: 'Share sample defective vs good part photos and desired parts-per-minute.',
+                ctaSub: 'Share sample defective vs good part photos and target throughput.',
                 serviceOption: '08 — AI Automation & Intelligent Systems'
             },
             'fea-sim': {
                 eyebrow: 'HERO SHOWCASE // FEA & CFD VALIDATION',
                 headerTag: 'Stress Distribution, Thermal & Dynamic Simulation',
                 heroImg: 'showcase/fea-calc.jpg',
-                heroHook: 'Verify Stress Hotspots & Vibration Modes Before Spending on Prototypes',
-                heroPitch: 'Pinpoint 248 MPa stress peaks, thermal deformation zones, and structural resonance limits mathematically so machines pass heavy cyclic duty safely.',
-                chips: ['Peak Stress Mapped', 'Modal Resonance Safe', 'Safety Factor Checked'],
+                heroHook: 'Verify Stress Hotspots & Vibration Modes Before Prototypes',
+                heroPitch: 'Identify structural stress peaks, thermal deformation zones, and resonance limits numerically so machines handle cyclic industrial duty reliably.',
+                chips: ['Stress Mapped', 'Modal Resonance Safe', 'Safety Factor Checked'],
                 glassThumb: 'showcase/mech-design.jpg',
-                glassLabel: 'STRESS PRECISION',
+                glassLabel: 'STRESS ANALYSIS',
                 glassValue: 'Von Mises & Fatigue Audited',
                 splitEyebrow: 'SIMULATION INSIGHT',
                 splitTitle: 'See Inside High-Load Metals <span class="muted-span">Before Physical Testing</span>',
-                splitDesc: 'Instead of guessing rib thickness or experiencing cracked weldments after 6 months, simulate operational loads early and reinforce only where physics demands.',
+                splitDesc: 'Instead of guessing rib thickness blindly, simulate operational loads early and reinforce exact structural nodes where physics demands.',
                 card1Img: 'showcase/fea-calc.jpg',
                 card1Pill: 'Structural',
                 card1Title: 'Non-Linear & Cyclic Stress',
@@ -2310,15 +2263,10 @@
                 card2Sub: 'Verify frame stiffness, airflow cooling, and drop deflection',
                 scopeHeadline: 'Simulation Validation <span>Built Around Industrial Durability</span>',
                 scopes: [
-                    { tag: 'Structural', title: 'Static & Shock FEA', desc: 'Pinpoint max deformation and factor-of-safety across welded frames & brackets.', img: 'showcase/fea-calc.jpg' },
-                    { tag: 'Endurance', title: 'Cyclic Fatigue Checks', desc: 'Verify shoulder transitions on 2,400+ Nm rotating turbine & drive shafts.', img: 'showcase/cnc-machining.jpg' },
-                    { tag: 'Vibration', title: 'Modal Frequency', desc: 'Keep first structural mode safely above motor & SPM gantry operating speeds.', img: 'showcase/conveyor-spm.jpg' },
+                    { tag: 'Structural', title: 'Static & Shock FEA', desc: 'Map deformation and factor-of-safety across welded frames & brackets.', img: 'showcase/fea-calc.jpg' },
+                    { tag: 'Endurance', title: 'Cyclic Fatigue Checks', desc: 'Verify shoulder transitions on heavy rotating turbine & drive shafts.', img: 'showcase/cnc-machining.jpg' },
+                    { tag: 'Vibration', title: 'Modal Frequency', desc: 'Keep structural modes safely above motor & SPM gantry operating speeds.', img: 'showcase/conveyor-spm.jpg' },
                     { tag: 'Thermal / Flow', title: 'Thermal Dissipation', desc: 'Identify enclosure heat pockets, coolant flow distribution, and fan sizing.', img: 'showcase/modeling-gdt.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Example peak structural stress hotspot mapped and redistributed safely under cyclic load.', num: '248 MPa', lbl: 'Peak Stress Tracked' },
-                    { copy: 'Stress concentration reduction achieved through compound fillet geometric optimization.', num: '-55%', lbl: 'Hotspot Relief' },
-                    { copy: 'Typical structural safety margin certified across industrial steel & alloy assemblies.', num: '2.5x SF', lbl: 'Industrial Shock Factor' }
                 ],
                 delivTitle: 'Simulation Deliverable Pack',
                 deliverables: [
@@ -2329,9 +2277,9 @@
                 ],
                 tags: ['Structural Load Check', 'Fatigue Life', 'Modal Frequency', 'Thermal Flow', 'Geometry Tuning'],
                 delivImg: 'showcase/fea-calc.jpg',
-                delivBadge: 'PROVEN DURABILITY',
-                delivVisualTitle: 'Zero Surprises Under Full Plant Load',
-                delivVisualSub: 'Save costly prototype iterations and eliminate premature field fatigue warranties.',
+                delivBadge: 'STRUCTURAL VALIDATION',
+                delivVisualTitle: 'Reinforced Under Full Plant Load',
+                delivVisualSub: 'Cut costly physical prototype loops and address stress hotspots prior to fabrication.',
                 ctaTitle: 'Want an existing machine frame, shaft, or housing stress-verified?',
                 ctaSub: 'Share assembly geometry and load conditions for rapid simulation validation.',
                 serviceOption: '03 — Engineering & Technical Services'
@@ -2341,14 +2289,14 @@
                 headerTag: '1:1 Sheet Metal Flat Patterns & Press-Brake Ready Prints',
                 heroImg: 'showcase/dfm-laser.jpg',
                 heroHook: 'Clean 1:1 Flat Patterns Ready Straight for Fiber Laser & CNC Bending',
-                heroPitch: 'Accurate K-factor bend deductions, corner reliefs, tab-and-slot weld keys, and nested-ready clean polylines with zero duplicate lines or open gaps.',
+                heroPitch: 'Accurate K-factor bend deductions, corner reliefs, tab-and-slot weld keys, and nested-ready clean polylines ready for cutting.',
                 chips: ['1:1 Clean DXF', 'True Bend Allowance', 'Tab-and-Slot Keys'],
                 glassThumb: 'showcase/modeling-gdt.jpg',
-                glassLabel: 'FLAT ACCURACY',
-                glassValue: 'Zero Duplicate Polylines',
+                glassLabel: 'FLAT OUTPUT',
+                glassValue: 'Press-Brake & Laser Ready',
                 splitEyebrow: 'SHEET METAL EXCELLENCE',
                 splitTitle: 'Cut, Bend, Snap Together <span class="muted-span">Without Jig Alignment Delays</span>',
-                splitDesc: 'Dirty DXFs break laser heads and wrong bend allowances ruin folded enclosures. We verify gauge thickness, V-die flange minimums, and relief notches.',
+                splitDesc: 'Improperly exported DXFs pause laser heads and wrong bend allowances warp enclosures. We verify gauge thickness, V-die flange rules, and relief notches.',
                 card1Img: 'showcase/dfm-laser.jpg',
                 card1Pill: '1:1 Unfold',
                 card1Title: 'True Flat Profiles',
@@ -2359,15 +2307,10 @@
                 card2Sub: 'Enclosures and machine guards lock square for quick tack welding',
                 scopeHeadline: 'Sheet Metal Engineering <span>Optimized for Fiber Lasers & Press Brakes</span>',
                 scopes: [
-                    { tag: 'Blank Files', title: '1:1 Clean DXF Output', desc: 'Zero overlapping lines, clean pierce leads, and material-grouped folders.', img: 'showcase/dfm-laser.jpg' },
+                    { tag: 'Blank Files', title: '1:1 Clean DXF Output', desc: 'Clean closed contours, pierce-friendly geometry, and material-grouped folders.', img: 'showcase/dfm-laser.jpg' },
                     { tag: 'Bending Math', title: 'K-Factor & Reliefs', desc: 'Matched punch/die inner radii preventing cracking and flange distortion.', img: 'showcase/modeling-gdt.jpg' },
                     { tag: 'Self-Fixturing', title: 'Tab & Slot Guards', desc: 'Precision interlocking machine covers & electrical cabinets built fast.', img: 'showcase/mech-design.jpg' },
                     { tag: 'Fabrication', title: 'Bend Sequence PDFs', desc: 'Clear up/down degree callouts & datum dimensions for press-brake operators.', img: 'showcase/cnc-machining.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Sheet metal enclosures folded accurately to print dimensions without post-bend grinding.', num: '1:1 Scale', lbl: 'True Flat Fidelity' },
-                    { copy: 'Reduction in welding jig setup time using built-in tab-and-slot alignment features.', num: '-45%', lbl: 'Fit-Up & Tack Time' },
-                    { copy: 'Clean polyline vector verification eliminating laser controller import pauses.', num: '0 Gaps', lbl: 'DXF Contour Hygiene' }
                 ],
                 delivTitle: 'Laser & Bending Deliverables',
                 deliverables: [
@@ -2380,7 +2323,7 @@
                 delivImg: 'showcase/dfm-laser.jpg',
                 delivBadge: 'FABRICATION READY',
                 delivVisualTitle: 'Direct-to-Laser Machine Output',
-                delivVisualSub: 'Save operator debugging time and hit target folded dimensions on the very first test strip.',
+                delivVisualSub: 'Save operator cleanup time and achieve cleaner folded enclosures from the first batch.',
                 ctaTitle: 'Need machine guards, brackets, or enclosures converted to clean 1:1 DXFs?',
                 ctaSub: 'Send your 3D models or sketches along with your shop sheet gauge specs.',
                 serviceOption: '04 — Manufacturing & Production Support'
@@ -2389,15 +2332,15 @@
                 eyebrow: 'HERO SHOWCASE // CNC & VMC READINESS',
                 headerTag: '3-Axis to 5-Axis Machining Optimization & Precision Prints',
                 heroImg: 'showcase/cnc-machining.jpg',
-                heroHook: 'Precision Machined Parts Engineered for Minimal Setups & Faster Cycle Times',
-                heroPitch: 'We refine part pockets, internal corner radii, clamp access, and GD&T datums so 3-axis and 5-axis VMC/CNC shops machine faster at lower cost.',
-                chips: ['Setup Minimized', 'Ra 0.4 µm Bearing Seats', 'True Position GD&T'],
+                heroHook: 'Machined Components Engineered for Minimal Setups & Faster Cycles',
+                heroPitch: 'We refine part pockets, internal corner radii, clamp access, and GD&T datums so 3-axis and 5-axis VMC/CNC shops machine efficiently.',
+                chips: ['Setup Minimized', 'Ra Finish Spec', 'CMM Datum Ready'],
                 glassThumb: 'showcase/fea-calc.jpg',
-                glassLabel: 'SURFACE FINISH',
-                glassValue: 'Tool-Friendly Pocket Geometry',
+                glassLabel: 'MACHINABILITY',
+                glassValue: 'Multi-Axis Toolpath Ready',
                 splitEyebrow: 'MACHINING ECONOMICS',
-                splitTitle: 'Smart Geometry Cuts <span class="muted-span">Cycle Hours & Tool Breakage</span>',
-                splitDesc: 'Sharp un-radiused internal pockets force slow micro-tools. Designing around standard endmill L/D ratios slashes CNC cycle hours cleanly.',
+                splitTitle: 'Smart Geometry Reduces <span class="muted-span">Cycle Hours & Tool Wear</span>',
+                splitDesc: 'Sharp un-radiused internal pockets force slow micro-tools. Designing around standard endmill ratios speeds up VMC cycle execution.',
                 card1Img: 'showcase/cnc-machining.jpg',
                 card1Pill: 'Milling & Turning',
                 card1Title: 'Tool-Friendly Geometry',
@@ -2409,14 +2352,9 @@
                 scopeHeadline: 'Machining Precision <span>Designed for Speed & Repeatability</span>',
                 scopes: [
                     { tag: '3/5-Axis', title: 'Billet & Housing DFM', desc: 'Uniform pocket corner radii matched cleanly to standard carbide endmills.', img: 'showcase/cnc-machining.jpg' },
-                    { tag: 'Mill-Turn', title: 'Shafts & Bearing Seats', desc: 'Grinding reliefs, Ra 0.4 µm seat specs, and concentric runout callouts.', img: 'showcase/fea-calc.jpg' },
+                    { tag: 'Mill-Turn', title: 'Shafts & Bearing Seats', desc: 'Grinding reliefs, smooth seat finish specs, and concentric runout callouts.', img: 'showcase/fea-calc.jpg' },
                     { tag: 'Workholding', title: 'VMC Clamp Fixtures', desc: 'Dedicated soft-jaws, multi-part pallets, and zero-point fixture plates.', img: 'showcase/conveyor-spm.jpg' },
                     { tag: 'Blueprints', title: 'Machining Prints', desc: 'Clear thread depths, chamfer breaks, H7/g6 fits & CMM inspection datums.', img: 'showcase/modeling-gdt.jpg' }
-                ],
-                metrics: [
-                    { copy: 'Precision turned & ground bearing seat finish specified accurately for high-RPM assemblies.', num: 'Ra 0.4 µm', lbl: 'Bearing Journal Finish' },
-                    { copy: 'Reduction in total VMC spindle hours via deep-pocket radius & flip-setup consolidation.', num: '-35%', lbl: 'Cycle Time Savings' },
-                    { copy: 'True-position hole & dowel accuracy aligned directly to shop CMM probing datums.', num: '±0.010mm', lbl: 'Bore Position Accuracy' }
                 ],
                 delivTitle: 'CNC / VMC Deliverable Pack',
                 deliverables: [
@@ -2428,7 +2366,7 @@
                 tags: ['3 & 5-Axis Readiness', 'H7 / g6 Fits', 'Ra Surface Spec', 'VMC Fixtures', 'CTQ Checklist'],
                 delivImg: 'showcase/cnc-machining.jpg',
                 delivBadge: 'PRECISION MACHINING',
-                delivVisualTitle: 'Lower Cycle Cost Without Losing Micron Precision',
+                delivVisualTitle: 'Practical Tool Access & Clean Datums',
                 delivVisualSub: 'Every bore, thread undercut, and pocket corner tuned for real shop tooling.',
                 ctaTitle: 'Want lower machining quotes or custom VMC workholding fixtures?',
                 ctaSub: 'Send component models or part requirements under NDA for immediate optimization.',
@@ -2476,22 +2414,12 @@
             setHtml('svc-scope-headline', svc.scopeHeadline);
             setHtml('svc-scope-strip', svc.scopes.map((sc, idx) => `
                 <div class="svc-scope-card ${idx === 0 ? 'is-active' : ''}" onclick="selectServiceScope(${idx})">
-                    <img src="${sc.img}" alt="${sc.title}" class="svc-scope-bg" />
+                    <img src="${sc.img}" alt="${sc.title}" class="svc-scope-bg" decoding="async" />
                     <span class="svc-scope-tag">${sc.tag}</span>
                     <div class="svc-scope-body">
                         <div class="svc-scope-title">${sc.title}</div>
                         <div class="svc-scope-mini-desc">${sc.desc}</div>
                         <button type="button" class="svc-scope-cta-pill" onclick="event.stopPropagation(); inquireFromService('${sc.title.replace(/'/g, "\\'")}')">Quote This &rarr;</button>
-                    </div>
-                </div>
-            `).join(''));
-
-            setHtml('svc-metrics-stack', svc.metrics.map(m => `
-                <div class="svc-metric-row">
-                    <div class="svc-metric-copy">${m.copy}</div>
-                    <div class="svc-metric-num-wrap">
-                        <div class="svc-metric-num">${m.num}</div>
-                        <div class="svc-metric-lbl">${m.lbl}</div>
                     </div>
                 </div>
             `).join(''));

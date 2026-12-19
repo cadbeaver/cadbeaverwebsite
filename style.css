@@ -24,8 +24,7 @@
         }
 
         html {
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
+            scroll-behavior: auto;
         }
 
         html,
@@ -59,11 +58,13 @@
             justify-content: space-between;
             z-index: 100;
             padding: 12px 28px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            transform: translateX(-50%) translateZ(0);
         }
 
         .brand {
@@ -413,8 +414,11 @@
             overflow: visible;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             transform: translateZ(0);
-            will-change: transform;
             -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-cards-stage.hero-paused .hero-orbit-card {
+            animation-play-state: paused !important;
         }
 
         .hero-orbit-card:hover {
@@ -959,14 +963,13 @@
                 border: 1px solid rgba(0, 0, 0, 0.08) !important;
                 border-radius: 28px !important;
                 padding: 28px 22px !important;
-                box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08), 0 16px 36px rgba(0, 0, 0, 0.14) !important;
+                box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1) !important;
                 opacity: 1 !important;
                 transform: translate3d(0, 0, 0) !important;
                 -webkit-transform: translate3d(0, 0, 0) !important;
-                will-change: transform !important;
                 backface-visibility: hidden !important;
                 -webkit-backface-visibility: hidden !important;
-                transition: box-shadow 0.25s ease !important;
+                transition: none !important;
             }
 
             .services-grid .service-card.card-dark {
@@ -1212,8 +1215,6 @@
             max-width: 1440px;
             margin: 0 auto;
             position: relative;
-            content-visibility: auto;
-            contain-intrinsic-size: 1px 850px;
         }
 
         .case-section-header {
@@ -1654,8 +1655,6 @@
             max-width: 1400px;
             margin: 0 auto 50px;
             padding: 0 40px;
-            content-visibility: auto;
-            contain-intrinsic-size: 1px 400px;
         }
 
         .contact-banner {
@@ -2049,18 +2048,13 @@
 
         /* ---------------- SMOOTH HARDWARE SCROLL REVEAL ---------------- */
         .scroll-3d-reveal {
-            opacity: 0;
-            transform: translate3d(0, 24px, 0);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
         }
 
         .scroll-3d-reveal.is-visible {
             opacity: 1;
             transform: translate3d(0, 0, 0);
-            will-change: auto;
         }
 
         /* Smooth Card Hover Popup (Desktop pointer only) */
@@ -3391,52 +3385,6 @@
             display: inline-block;
         }
 
-        /* 4. Stacked Metric Bars (Matching Reference #1 Metrics Rows) */
-        .svc-metrics-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .svc-metric-row {
-            background: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.06);
-            border-radius: 20px;
-            padding: 18px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .svc-metric-copy {
-            font-size: 14px;
-            color: #64748B;
-            font-weight: 500;
-            max-width: 540px;
-            line-height: 1.45;
-        }
-
-        .svc-metric-num-wrap {
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        .svc-metric-num {
-            font-size: 30px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            color: #0F1318;
-            line-height: 1.05;
-        }
-
-        .svc-metric-lbl {
-            font-size: 11px;
-            font-weight: 600;
-            color: #64748B;
-            margin-top: 2px;
-        }
-
         /* 5. Deliverables & Visual Split Showcase */
         .svc-deliverables-split {
             display: grid;
@@ -3634,17 +3582,6 @@
 
             .svc-scope-strip {
                 grid-template-columns: 1fr;
-            }
-
-            .svc-metric-row {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 16px 20px;
-                gap: 8px;
-            }
-
-            .svc-metric-num-wrap {
-                text-align: left;
             }
 
             .svc-cta-banner {

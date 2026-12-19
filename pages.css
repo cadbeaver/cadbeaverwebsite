@@ -340,13 +340,8 @@
     gap: 6px;
 }
 
-/* Scroll Reveal */
-.mnc-reveal {
-    opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+/* Immediate Paint Visibility (Zero Scroll White Flash) */
+.mnc-reveal,
 .mnc-reveal.is-visible {
     opacity: 1;
     transform: translate3d(0, 0, 0);
