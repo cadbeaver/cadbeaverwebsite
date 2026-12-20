@@ -21,25 +21,23 @@
             box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html {
             scroll-behavior: auto;
         }
 
-        html {
-            background-color: var(--bg);
-            color: var(--text-main);
-            width: 100%;
-            line-height: 1.5;
-        }
-
+        html,
         body {
             background-color: var(--bg);
             color: var(--text-main);
             overflow-x: clip;
             width: 100%;
             line-height: 1.5;
+        }
+
+        body {
             touch-action: auto;
         }
 
@@ -67,6 +65,14 @@
             border-radius: 50px;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.045);
             transform: translate3d(-50%, 0, 0);
+        }
+
+        @media (min-width: 969px) {
+            nav {
+                background: rgba(255, 255, 255, 0.86);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
         }
 
         .brand {
@@ -416,11 +422,8 @@
             overflow: visible;
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
             transform: translate3d(0, 0, 0);
+            will-change: transform;
             -webkit-font-smoothing: antialiased;
-        }
-
-        .hero-cards-stage.hero-paused .hero-orbit-card {
-            animation-play-state: paused !important;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -940,42 +943,57 @@
                 height: 12px !important;
             }
 
-            /* Mobile Capabilities Clean Stacked Cards (Zero Sticky Tearing / GPU Bloat) */
+            /* Mobile Capabilities Stacking Deck (Taash ke Patte Scroll Effect) */
             .services-grid {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 18px !important;
+                display: block !important;
                 position: relative !important;
-                padding-bottom: 16px !important;
+                padding-bottom: 180px !important;
             }
 
             .services-grid .service-card {
-                position: relative !important;
-                top: auto !important;
-                z-index: auto !important;
+                position: -webkit-sticky !important;
+                position: sticky !important;
                 background: #FFFFFF !important;
                 border: 1px solid rgba(0, 0, 0, 0.08) !important;
-                border-radius: 26px !important;
-                padding: 26px 22px !important;
-                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) !important;
+                border-radius: 28px !important;
+                padding: 28px 22px !important;
+                margin-bottom: 24px !important;
+                box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06), 0 12px 28px rgba(0, 0, 0, 0.10) !important;
                 opacity: 1 !important;
-                transform: none !important;
-                -webkit-transform: none !important;
+                transform: translate3d(0, 0, 0) !important;
+                -webkit-transform: translate3d(0, 0, 0) !important;
+                will-change: transform !important;
+                backface-visibility: hidden !important;
+                -webkit-backface-visibility: hidden !important;
                 transition: none !important;
+            }
+
+            .services-grid .service-card:last-child {
+                margin-bottom: 0 !important;
             }
 
             .services-grid .service-card.card-dark {
                 background: #000000 !important;
-                border-color: rgba(255, 255, 255, 0.1) !important;
+                border-color: rgba(255, 255, 255, 0.12) !important;
+                box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.32), 0 14px 32px rgba(0, 0, 0, 0.38) !important;
             }
 
             .services-grid .service-card.scroll-3d-reveal,
             .services-grid .service-card:hover {
                 opacity: 1 !important;
-                transform: none !important;
-                -webkit-transform: none !important;
+                transform: translate3d(0, 0, 0) !important;
+                -webkit-transform: translate3d(0, 0, 0) !important;
                 transition: none !important;
             }
+
+            .services-grid .service-card:nth-child(1) { top: 76px !important; z-index: 10 !important; }
+            .services-grid .service-card:nth-child(2) { top: 90px !important; z-index: 11 !important; }
+            .services-grid .service-card:nth-child(3) { top: 104px !important; z-index: 12 !important; }
+            .services-grid .service-card:nth-child(4) { top: 118px !important; z-index: 13 !important; }
+            .services-grid .service-card:nth-child(5) { top: 132px !important; z-index: 14 !important; }
+            .services-grid .service-card:nth-child(6) { top: 146px !important; z-index: 15 !important; }
+            .services-grid .service-card:nth-child(7) { top: 160px !important; z-index: 16 !important; }
+            .services-grid .service-card:nth-child(8) { top: 174px !important; z-index: 17 !important; }
         }
 
         .stepper-dots {
@@ -1048,9 +1066,11 @@
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
         }
 
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.08);
+        @media (hover: hover) and (pointer: fine) {
+            .service-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.08);
+            }
         }
 
         .card-col-8 {
@@ -1104,9 +1124,11 @@
             border-color: rgba(255, 255, 255, 0.24);
         }
 
-        .card-dark:hover {
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45) !important;
+        @media (hover: hover) and (pointer: fine) {
+            .card-dark:hover {
+                border-color: rgba(255, 255, 255, 0.2);
+                box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45) !important;
+            }
         }
 
         .antigravity-jelly-canvas {
@@ -1357,22 +1379,27 @@
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
             position: relative;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
 
-        .case-showcase-card:hover {
-            transform: translate3d(0, -4px, 0);
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
-            border-color: rgba(0, 0, 0, 0.10);
+        @media (hover: hover) and (pointer: fine) {
+            .case-showcase-card:hover {
+                transform: translate3d(0, -4px, 0);
+                box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+                border-color: rgba(0, 0, 0, 0.10);
+            }
         }
 
         @media (max-width: 900px) {
             .case-showcase-container.case-slider-track {
-                margin-left: -12px;
-                margin-right: -12px;
-                padding-left: 12px;
-                padding-right: 12px;
-                scroll-padding-left: 12px;
-                scroll-padding-right: 12px;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 4px;
+                padding-right: 4px;
+                scroll-padding-left: 4px;
+                scroll-padding-right: 4px;
             }
 
             .case-showcase-card {
@@ -1534,6 +1561,7 @@
             overflow: hidden;
             aspect-ratio: 16 / 9;
             display: flex;
+            transform: translateZ(0);
         }
 
         .video-media-stage {
@@ -1733,14 +1761,17 @@
             align-items: center;
             justify-content: center;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
             padding: 20px;
         }
 
         .modal-overlay.active {
             opacity: 1;
+            visibility: visible;
             pointer-events: all;
+            transition: opacity 0.3s ease, visibility 0s linear 0s;
         }
 
         .modal-dialog {
@@ -1891,7 +1922,31 @@
             }
 
             .card-png-img {
-                filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.10));
+                filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.09));
+            }
+
+            .video-floating-controls {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(15, 23, 42, 0.8);
+            }
+
+            .modal-overlay,
+            .project-modal-overlay,
+            .svc-modal-overlay {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(15, 23, 42, 0.84);
+            }
+
+            .svc-header-bar,
+            .pm-header-bar,
+            .svc-hero-glass-badge,
+            .svc-hero-chip,
+            .svc-photo-pill,
+            .svc-scope-tag {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
             }
 
             .hero-stats-bar {
@@ -2085,14 +2140,17 @@
             align-items: center;
             justify-content: center;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.32s;
             padding: 24px;
         }
 
         .project-modal-overlay.active {
             opacity: 1;
+            visibility: visible;
             pointer-events: all;
+            transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
         }
 
         .project-modal-container {
@@ -2883,13 +2941,22 @@
             justify-content: center;
             padding: 22px;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.28s;
+        }
+
+        .svc-modal-overlay:not(.active) *,
+        .project-modal-overlay:not(.active) * {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
         }
 
         .svc-modal-overlay.active {
             opacity: 1;
+            visibility: visible;
             pointer-events: all;
+            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
         }
 
         .svc-modal-container {

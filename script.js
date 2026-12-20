@@ -29,10 +29,22 @@
         orbitGroup.rotation.z = -0.25;
         scene.add(orbitGroup);
 
-        function updateCameraDistance() {
+        let lastHeroW = 0;
+        let lastHeroH = 0;
+        function updateCameraDistance(forceResize) {
             const parent = canvas.parentElement;
             if (!parent || parent.clientHeight === 0) return;
-            const aspect = parent.clientWidth / parent.clientHeight;
+            const curW = parent.clientWidth;
+            const curH = parent.clientHeight;
+            if (!forceResize && lastHeroW > 0) {
+                if (curW === lastHeroW && (isMobileDevice || curH === lastHeroH)) {
+                    return;
+                }
+            }
+            lastHeroW = curW;
+            lastHeroH = curH;
+
+            const aspect = curW / curH;
             camera.aspect = aspect;
             camera.position.set(0, 0, 11.6);
             camera.updateProjectionMatrix();
@@ -45,9 +57,9 @@
                 orbitGroup.scale.set(1.0, 1.0, 1.0);
                 orbitGroup.position.set(0.0, 0.0, 0);
             }
-            renderer.setSize(parent.clientWidth, parent.clientHeight);
+            renderer.setSize(curW, curH);
         }
-        updateCameraDistance();
+        updateCameraDistance(true);
 
         // Function to create smooth 3D elliptical wireframe orbit rings
         function createOrbitRing(radiusX, radiusY, colorHex, opacity, isDashed) {
@@ -96,13 +108,19 @@
         orbitGroup.add(ringCore);
 
         // Floating Dark Metallic 3D Cubes positioned along the orbits
-        const cubeMaterial = new THREE.MeshPhysicalMaterial({
-            color: 0x1E293B,
-            metalness: 0.82,
-            roughness: 0.22,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.1
-        });
+        const cubeMaterial = isMobileDevice
+            ? new THREE.MeshStandardMaterial({
+                color: 0x1E293B,
+                metalness: 0.78,
+                roughness: 0.25
+            })
+            : new THREE.MeshPhysicalMaterial({
+                color: 0x1E293B,
+                metalness: 0.82,
+                roughness: 0.22,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1
+            });
         const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x64748B });
 
         const orbitCubes = [];
@@ -289,9 +307,6 @@
 
         const heroObserver = new IntersectionObserver(([entry]) => {
             const next = entry.isIntersecting;
-            if (cardsStage) {
-                cardsStage.classList.toggle('hero-paused', !next);
-            }
             if (next && !isHeroVisible) {
                 isHeroVisible = true;
                 lastHeroTime = 0;
@@ -424,18 +439,7 @@
             }
         }
 
-        // Auto-play videos when they enter viewport
-        const caseVideos = document.querySelectorAll('.case-video-element');
-        if ('IntersectionObserver' in window) {
-            const videoObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.play().catch(() => { });
-                    }
-                });
-            }, { threshold: 0.25 });
-            caseVideos.forEach(v => videoObserver.observe(v));
-        }
+        // Video playback lifecycle handled by vidObserver above
 
         // CASE STUDIES HORIZONTAL SLIDER CONTROLS (Slide Right / Left)
         function goToCaseSlide(index) {
@@ -587,7 +591,15 @@
         const statDots = document.querySelectorAll('.stepper-dots .step-dot');
 
         if (statCard && statVal && statLabel) {
+            let isStatVisible = true;
+            if ('IntersectionObserver' in window) {
+                const statObs = new IntersectionObserver(([entry]) => {
+                    isStatVisible = entry.isIntersecting;
+                }, { threshold: 0.05 });
+                statObs.observe(statCard);
+            }
             setInterval(() => {
+                if (!isStatVisible) return;
                 statCard.classList.add('slide-out');
 
                 setTimeout(() => {
@@ -722,8 +734,16 @@
                 }
             }
 
+            let lastJellyW = 0;
+            let lastJellyH = 0;
             function resize() {
                 const rect = card.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+                if (lastJellyW > 0 && Math.abs(rect.width - lastJellyW) < 2 && (isCompactCanvas || Math.abs(rect.height - lastJellyH) < 2)) {
+                    return;
+                }
+                lastJellyW = rect.width;
+                lastJellyH = rect.height;
                 width = rect.width;
                 height = rect.height;
                 canvas.width = width * dpr;
@@ -732,7 +752,7 @@
                 buildParticles();
             }
             resize();
-            window.addEventListener('resize', resize);
+            window.addEventListener('resize', resize, { passive: true });
 
             // Mouse interaction & dynamic ring tracking
             let mouseX = -9999, mouseY = -9999;
@@ -2468,6 +2488,8 @@
             cards.forEach((c, i) => c.classList.toggle('is-active', i === index));
         }
 
+        const BLANK_IMG_PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
         function closeServiceModal() {
             const modal = document.getElementById('serviceDetailModal');
             if (modal) {
@@ -2475,6 +2497,16 @@
                 modal.setAttribute('aria-hidden', 'true');
             }
             document.body.style.overflow = '';
+            setTimeout(() => {
+                if (modal && !modal.classList.contains('active')) {
+                    ['svc-hero-img', 'svc-glass-thumb', 'svc-card1-img', 'svc-card2-img', 'svc-deliv-img', 'svc-cta-img'].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (el) el.src = BLANK_IMG_PLACEHOLDER;
+                    });
+                    const strip = document.getElementById('svc-scope-strip');
+                    if (strip) strip.innerHTML = '';
+                }
+            }, 300);
         }
 
         function inquireFromService(specificScope) {
