@@ -3015,12 +3015,18 @@
         }
 
         .svc-scroll-body {
-            padding: 24px 28px 34px;
+            padding: 24px 28px 42px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 24px;
+            flex: 1 1 auto;
+            min-height: 0;
             -webkit-overflow-scrolling: touch;
+        }
+
+        .svc-scroll-body > * {
+            flex-shrink: 0;
         }
 
         /* 1. Editorial Dark Hero Card */
@@ -3584,6 +3590,46 @@
 
             .svc-deliverables-split {
                 grid-template-columns: 1fr;
+            }
+
+            .svc-modal-overlay {
+                padding: 12px;
+            }
+
+            .svc-modal-container {
+                max-height: 92dvh;
+                max-height: 92vh;
+                border-radius: 24px;
+            }
+
+            .svc-scroll-body {
+                padding: 18px 18px 44px;
+                gap: 18px;
+            }
+
+            .svc-cta-banner {
+                padding: 24px 22px 26px;
+                min-height: auto;
+                height: auto;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .svc-cta-actions {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .svc-cta-actions .pm-btn-primary,
+            .svc-cta-actions .pm-btn-whatsapp {
+                flex: 1 1 210px;
+                justify-content: center;
+                min-height: 46px;
+                padding: 12px 20px;
+                white-space: nowrap;
             }
         }
 
