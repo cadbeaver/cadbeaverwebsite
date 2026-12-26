@@ -2,7 +2,7 @@
 
 > Rigorous Mechanical Engineering Design, Custom Industrial Machinery, Production-Ready CAD & Intelligent Engineering Automation.
 
-Cadbeaver (https://cadbeaver.com) is an engineering consultancy that bridges digital CAD modeling with factory-floor manufacturing. We engineer production-ready mechanical systems, parametric 3D CAD assemblies, Special Purpose Machines (SPM), bulk material handling equipment, and proprietary industrial software tools.
+Cadbeaver (https://cadbeaver.com) is a Pune, India-based mechanical engineering and industrial software company that bridges digital CAD modeling with factory-floor manufacturing. We specialize in production-ready mechanical systems, parametric 3D CAD assemblies, Special Purpose Machines (SPM), industrial screw and belt conveyor systems, bulk material handling equipment, custom automation software, and AI-powered factory tools.
 
 ## Core Engineering Capabilities
 

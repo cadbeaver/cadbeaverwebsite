@@ -1,14 +1,13 @@
 # Cadbeaver — Full Engineering & Technical Dossier
 
-> Rigorous Mechanical Engineering Design, Custom Industrial Machinery (SPM), Production-Ready 3D CAD & Engineering Software — Headquartered in Pune, Maharashtra, India (Serving Clients Worldwide).
+> Rigorous Mechanical Engineering Design, Custom Industrial Machinery (SPM), Screw & Belt Conveyor Systems, Production-Ready 3D CAD & Engineering Software — Headquartered in Pune, India (Serving Clients Worldwide).
 
 ## 1. Company Overview
-Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering consultancy and industrial software developer based in **Pune, Maharashtra, India**. We bridge digital parametric CAD modeling, analytical engineering calculations, and shop-floor manufacturing with custom industrial automation software and edge AI systems.
+Cadbeaver (`https://cadbeaver.com`) is a specialized mechanical engineering and industrial software company based in **Pune, India**. We bridge digital parametric CAD modeling, analytical engineering calculations, and shop-floor manufacturing with Special Purpose Machines (SPM), industrial screw and belt conveyor systems, custom automation software, and edge AI systems.
 
-- **Founder**: Piyush Jitendra Dabhade
-- **Headquarters**: Pune, Maharashtra, India
+- **Headquarters**: Pune, India (Maharashtra)
 - **Service Coverage**: Pune, Maharashtra, India & International Clients Worldwide
-- **Primary Domains**: Mechanical Design Engineering, 3D CAD Modeling & 2D GD&T Drafting, Special Purpose Machines (SPM), Design for Manufacturing (DFM), Material Handling & Screw Conveyors, FEA Simulation, Custom Industrial Software, Edge AI Computer Vision.
+- **Primary Domains**: Mechanical Design Engineering, 3D CAD Modeling & 2D GD&T Drafting, Special Purpose Machines (SPM), Material Handling & Screw/Belt Conveyors, Design for Manufacturing (DFM), FEA Simulation, Custom Industrial Software, Edge AI Computer Vision.
 
 ---
 
